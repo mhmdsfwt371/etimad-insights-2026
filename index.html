@@ -82,16 +82,17 @@ function refresh(){
  }
  $('dirCount').textContent=fmt(pool.size)+' مقدم عرض'
 }
+function technicalDisplay(value){const v=String(value??'').trim();return v==='غير مطابق'?'غير مطابق فنيا':v==='مطابق'?'مطابق فنيا':v||'—'}
 function profile(key,m=pool,tab='profile'){
  let c=m.get(key)||{key,submitted:[],rows:[],sum:0},rate=c.submitted.length?(100*c.rows.length/c.submitted.length).toFixed(1)+'%':'—'
  let rr=tab=='cash'?[...c.rows].sort((a,b)=>amount(b)-amount(a)):tab=='wins'?c.rows:c.submitted
  let label={cash:'قيم الترسيات من الأعلى',wins:'المنافسات الفائزة',submitted:'كل المشاركات المنشورة',profile:'ملف الشركة'}[tab]
  let score=[['المشاركات',fmt(c.submitted.length),()=>profile(key,m,'submitted')],['مرات الفوز',fmt(c.rows.length),()=>profile(key,m,'wins')],['قيمة الفوز بالريال',money(c.sum),()=>profile(key,m,'cash')],['نسبة الفوز',rate,()=>profile(key,m,'wins')]]
  let view=listing(label+' | '+key,rr,key)
- view.cards=score;view.note=(m===techPool?'منافسات التقنية فقط • ':'')+'حسب الفلاتر الحالية • اختر رقما أو اسم منافسة لعرض التفاصيل'
+ view.cards=score;view.note=(m===techPool?'منافسات التقنية فقط • ':'')+'حسب الفلاتر الحالية • «غير مطابق فنيا» نتيجة الفحص المنشورة في اعتماد، وليست حكما على السعر أو سببا تفصيليا • اختر منافسة لعرض التفاصيل'
  view.rows=rr.map(r=>{let t=r.t,b=t[14].find(x=>x[0]==key),v=t[7].find(x=>x[0]==key),ok=!!v&&r.a.some(x=>x[0]==key)
- return [cell(t[1],()=>tender(t),t[0]+' • '+t[5]),t[2],b?.[1]||'—',ok?'فازت':v?'ترسية خارج حد القيمة':'لم تفز',ok?cell(v[1]/100,()=>tender(t),'',money(v[1])):'—',cell(t[14].length,()=>tender(t))]})
- view.head=['المنافسة','الجهة','الفحص الفني','النتيجة','قيمة الفوز (ر.س)','المتقدمون']
+ return [cell(t[1],()=>tender(t),t[0]+' • '+t[5]),t[2],technicalDisplay(b?.[1]),ok?'فازت':v?'ترسية خارج حد القيمة':'لم تفز',ok?cell(v[1]/100,()=>tender(t),'',money(v[1])):'—',cell(t[14].length,()=>tender(t))]})
+ view.head=['المنافسة','الجهة','نتيجة الفحص الفني (اعتماد)','نتيجة الترسية','قيمة الفوز (ر.س)','المتقدمون']
  view.extra=(i)=>[rr[i].t[0],rr[i].t[5],rr[i].t[7].map(x=>x[0]).join(' | '),rr[i].t[10]]
  view.extraHead=['المرجع','تاريخ النشر','الفائزون بالمنافسة','رابط اعتماد']
  push(view)
@@ -122,12 +123,12 @@ function offers(rr,title='العروض المنشورة',single=false,only=false
  for(let [key,status] of t[14]){
  let won=aw.has(key)
  if(only&&!won)continue
- let row=[cell(key,()=>profile(key)),status,won?'فائز':t[7].some(x=>x[0]==key)?'خارج حد القيمة':'لم يفز',won?cell(aw.get(key)/100,()=>profile(key,pool,'cash'),'',money(aw.get(key))):'—']
+ let row=[cell(key,()=>profile(key)),technicalDisplay(status),won?'فائز':t[7].some(x=>x[0]==key)?'خارج حد القيمة':'لم يفز',won?cell(aw.get(key)/100,()=>profile(key,pool,'cash'),'',money(aw.get(key))):'—']
  if(!single)row.unshift(cell(t[1],()=>tender(t),t[0]))
  arr.push(row)
  }}
  if(single)arr.sort((a,b)=>Number(b[2]=='فائز')-Number(a[2]=='فائز'))
- let t=rr[0]?.t,aw=single?t[7]:null,view={title,head:[...single?[]:['المنافسة'],'مقدم العرض','الفحص الفني','النتيجة','الترسية (ر.س)'],rows:arr,cards:[['العروض',fmt(arr.length)],['الفائزون',fmt(arr.filter(r=>r.at(-2)=='فائز').length),()=>offers(rr,'العروض الفائزة',single,true)],['إجمالي الترسية',money(sumFor(rr))]]}
+ let t=rr[0]?.t,aw=single?t[7]:null,view={title,head:[...single?[]:['المنافسة'],'مقدم العرض','نتيجة الفحص الفني (اعتماد)','نتيجة الترسية','الترسية (ر.س)'],rows:arr,cards:[['العروض',fmt(arr.length)],['الفائزون',fmt(arr.filter(r=>r.at(-2)=='فائز').length),()=>offers(rr,'العروض الفائزة',single,true)],['إجمالي الترسية',money(sumFor(rr))]]}
  if(single){
  view.note=[t[2],t[0],t[3],t[4],'النشر '+t[5],t[11]?'آخر تقديم '+t[11]:'',t[12]].filter(Boolean).join(' • ')
  view.link=t[10];view.empty='لم تنشر أسماء المتقدمين لهذه المنافسة في الملف.'
