@@ -11,7 +11,7 @@ article,[role=button],#cash{cursor:pointer}article:hover,.af .row[role]:hover{ba
 <label>النشر من<input type=date id="start" value="2026-01-01"></label><label>إلى<input type=date id="end" value="2026-12-18"></label>
 <label>الفترة<select id="period"><option value="">كل الفترات</option></select></label>
 <label>قيمة الترسية للشركة<select id="limit"><option value="0">كل القيم</option><option value="1">أكثر من مليون ريال</option><option value="5">أكثر من 5 ملايين ريال</option><option value="10">أكثر من 10 ملايين ريال</option></select></label>
-<nav><select id="year" style="width:auto;margin:0" aria-label="السنة"></select><label><input id="west" type=checkbox>المنطقة الغربية فقط</label><label><input id="won" type=checkbox>بفائز مؤكد فقط</label><button type=button onclick="resetAll()">↻ &nbsp; إعادة ضبط</button></nav></form><div class="flex" style="border-top:1px solid #ffffff20;margin-top:12px;padding-top:12px"><details><summary style="cursor:pointer;color:#e9dafa">↥ &nbsp; تحديث البيانات من Excel</summary><small>اختر ملف اعتماد الأساسي بنفس ترتيب الأعمدة وأوراق جميع المنافسات وتفاصيل الترسيات والعروض المنشورة. المعاينة محلية وتزول عند إعادة تحميل الصفحة.</small><input type=file accept=".xlsx" id="load" onchange="importData(this.files[0])"><small id="status"></small><button id="save" hidden onclick="saveSite()">تنزيل الصفحة المحدثة</button> <a href="https://github.com/mhmdsfwt371/etimad-insights-2026/upload/main" target="_blank" rel="noopener">نشر التحديث للمالك ↗</a></details><button class="gold" onclick="exportData(views.list)">↓ &nbsp; تصدير النتائج Excel</button></div></section>
+<nav><select id="year" style="width:auto;margin:0" aria-label="السنة"></select><label><input id="west" type=checkbox>المنطقة الغربية فقط</label><label><input id="won" type=checkbox>بفائز مؤكد فقط</label><button type=button onclick="resetAll()">↻ &nbsp; إعادة ضبط</button></nav></form><div class="flex" style="border-top:1px solid #ffffff20;margin-top:12px;padding-top:12px"><details id="etimad-desktop-help"><summary style="cursor:pointer;color:#e9dafa">فتح برنامج اعتماد على Windows</summary><small id="etimad-launch-hint">لو برنامج Windows مش مثبت أو المتصفح منع فتحه، مش هيفتح. عرض الداشبورد متاح للجميع، ونشر التحديث للمالك فقط.</small><br><a href="safwat-etimad://sync" aria-describedby="etimad-launch-hint">فتح التطبيق</a></details><button class="gold" onclick="exportData(views.list)">↓ &nbsp; تصدير النتائج Excel</button></div></section>
 <div id="stats">جاري تحميل البيانات…</div>
 <div class="grid hero"><section><div class="flex"><h2>تطور المنافسات</h2><div class="tab"><button id="mo" onclick="mode(false)">شهري</button><button id="qu" onclick="mode(true)">ربع سنوي</button></div><select id="metric" aria-label="المؤشر"><option>قيمة الترسيات</option><option>عدد المنافسات</option><option>بفائز مؤكد</option></select></div><div class="chart"><div id="bars"></div></div><small id="note"></small></section>
 <section class="af"><div class="row"><h2>أداء آفاقي</h2><strong dir="ltr">AFAQY</strong></div><div><small>إجمالي الترسيات بالريال</small><b id="cash" class="gold"></b></div><div id="wins"></div><button onclick="company(AF)">تفاصيل ترسيات آفاقي ←</button></section></div>
@@ -195,78 +195,13 @@ function company(k){profile(k)}
 $('filters').onchange=render;$('metric').onchange=render;$('search').oninput=searchRows
 const [inc,out,act,westRule,exclude,ii]=["كامير|cctv|داش ?كام|مراقبه (امني|تلفزيون|بالكامير)|تتبع (ال)?(مركب|اسطول|سيار|اليات|الاليات|معدات|المعدات|اجهز|الاجهز)|اجهز(ه)? تتبع|\\bavl\\b|\\bgps\\b|حساس|انترنت الاشياء|\\biot\\b|rfid|بوابات (ذكي|الكترون|دخول)|تحكم (في|ب) ?(ال)?دخول|(ب|في )?(ال)?ابواب (ذكي|الكترون)|انظمه الدخول|الدخول الذكي|شبك(ه|ات) (ال)?(حاسب|بيانات|معلومات|اتصالات|محلي|لاسلكي|الياف|داخلي)|الشبكه المحليه|سويتش|\\bswitch(es)?\\b|راوتر|\\brouters?\\b|الياف ضوئي|فايبر|fib(er|re) optic|مركز (ال)?بيانات|خوادم|سيرفر|\\bservers?\\b|انظمه المباني|المباني الذكي|\\bbms\\b|ادار(ه)? (ال)?مباني|ادار(ه)? (ال)?اسطول|ادار(ه)? (ال)?مركبات|الذكاء الاصطناعي|منص(ه|ات) (ذكي|رقمي|الكترون)|نظام (ذكي|الكتروني|رقمي)|تطبيق|برمج|بنيه تحتيه تقنيه|البنيه التحتيه (التقنيه|للشبكات|الرقميه)|تقنيه المعلومات|لاسلكي|wi-?fi|انذار (ضد )?(السرق|التسلل|امني)|ذكي", "قطع غيار|محرك|زورق|زوارق|نظافه|تشطيب|ترميم|ادويه|(^|\\s)(ال)?طبي(ه)?(\\s|$)|مستلزمات|تغذيه|اعاشه|اثاث|تصريف|سفلت|رصف|زراع|تشجير|ملابس|اغذيه|كساوي|اسمنت|مكيفات|تكييف|مولد|ديزل|اطارات|زيوت|بطاريات|توريد مركبات|توريد سيارات|قرطاسي|حبر", "تقنيه المعلومات|الاتصالات", "جده|مكه|المدينه المنوره|منطقه المدينه|ينبع|الطائف|رابغ|الليث|القنفذه|العلا|الغربيه|خليص|الجموم|بحره", "قطع غيار|spare|part no|data logger|مسجل(ات)? (ال)?بيانات|اعاشه|مستلزمات|مختبر|معايره|ادويه|(^|\\s)(ال)?طبي(ه)?(\\s|$)|مريض|مرضي", "سكادا|scada|\\bplc\\b|\\brtu\\b|\\bdcs\\b|(ال)?تحكم الي([^ء-ي]|$)|(ال)?(تحكم|مراقبه|قراءه|قياس) (الي )?عن بعد|تيليمتري|عدادات? (ال)?ذكي|العدادات الذكي|عدادات? (ال)?(مياه|كهرب|وقود|غاز|تدفق)|(^|[^ء-ي])(قياس|قياسات) (ال)?تدفق|(^|[^ء-ي])(قياس|مراقبه|رصد) (ال)?(مستوي|منسوب)([^ء-ي]|$)|مستوي (ال)?(وقود|خزان)|مراقبه (ال)?خزانات|اتمته (ال)?محطات|حساسات? (ال)?وقود|رصد (ال)?(بيئ|هواء)|جوده الهواء|محطات? (ال)?رصد (ال)?(بيئ|جوي|هواء|زلزال|مائي)|رصد (ال)?ضوضاء|ادار(ه)? (ال)?طاقه|مراقبه (ال)?(طاقه|استهلاك|مضخات|مولدات)|كشف (ال)?تسرب|صيانه تنبؤي|(ال)?اناره (ال)?ذكي|(ال)?مواقف (ال)?ذكي|(ال)?حاويات (ال)?ذكي|(^|[^ء-ي])(ال)?ري (ال)?ذكي|المدن الذكي|مدينه ذكي|(^|[^ء-ي])عد (ال)?(مركبات|حشود|زوار|مشاه)|ميزان جسري|موازين (ال)?(شاحنات|جسري)|الوزن المحوري"].map(s=>new RegExp(s))
 function mask(r){let n=s=>norm((s||'').normalize('NFKC')),u=n(r.B),i=u.replace(/وكاله [^،,-]{0,40}المدن الذكيه/g,' '),h=n(r.F);return (!out.test(u)&&(inc.test(u)||act.test(h))?1:0)|(!exclude.test(i)&&ii.test(i)?2:0)|(h.includes('تقنيه المعلومات')?4:0)|(h.includes('الاتصالات')?8:0)|(westRule.test(n((r.C||'')+' '+(r.P||'')))?16:0)}
-const clean=document.documentElement.cloneNode(true)
-const xml=s=>s.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&apos;',"'").replace(/&#(x?[\da-f]+);/gi,(_,n)=>String.fromCodePoint(n[0]=='x'?parseInt(n.slice(1),16):+n)).replaceAll('&amp;','&')
-async function workbook(file){
-let buffer=await file.arrayBuffer(),v=new DataView(buffer),u=i=>v.getUint16(i,true),l=i=>v.getUint32(i,true),e=buffer.byteLength-22,dir={},dec=new TextDecoder
-while(e>0&&l(e)!=0x06054b50)e--
-if(!e)throw Error('ملف Excel غير صالح')
-for(let i=0,j=l(e+16);i<u(e+10);i++){
-let path=dec.decode(new Uint8Array(buffer,j+46,u(j+28))),p=l(j+42),start=p+30+u(p+26)+u(p+28)
-dir[path]=[start,l(j+20),u(j+10),l(j+24)]
-j+=46+u(j+28)+u(j+30)+u(j+32)
-}
-async function read(path){
-if(!dir[path])throw Error('ورقة مطلوبة غير موجودة')
-let [p,n,m,size]=dir[path];if(size>350000000)throw Error('حجم الورقة كبير جدا')
-let b=new Blob([buffer.slice(p,p+n)])
-return m?new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():b.text()
-}
-let book=await read('xl/workbook.xml'),rels=await read('xl/_rels/workbook.xml.rels'),ss=[]
-const texts=s=>xml([...s.matchAll(/<t(?: [^>]*)?>([^<]*)<\/t>/g)].map(m=>m[1]).join(''))
-if(dir['xl/sharedStrings.xml'])for(let m of (await read('xl/sharedStrings.xml')).matchAll(/<si\b[^>]*>(.*?)<\/si>/gs))ss.push(texts(m[1]))
-async function sheet(name,cb){
-let tag=book.match(/<sheet\s[^>]*>/g)?.find(t=>t.includes('name="'+name+'"')),rid=tag?.match(/r:id="([^"]+)"/)?.[1],path=rels.match(/<Relationship\s[^>]*>/g)?.find(t=>t.includes('Id="'+rid+'"'))?.match(/Target="([^"]+)"/)?.[1]
-if(!path)throw Error('مطلوب ملف اعتماد الأساسي الذي يتضمن ورقة «'+name+'»')
-let s=await read(path.startsWith('/')?path.slice(1):'xl/'+path)
-for(let r of s.matchAll(/<row\b[^>]*>(.*?)<\/row>/gs)){
-let row={}
-for(let c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>(.*?)<\/c>)/gs)){
-let col=c[1].match(/\br="([A-Z]+)/)?.[1];if(!col||!c[2])continue
-let val=c[2].match(/<v>([^<]*)<\/v>/)?.[1]
-row[col]=c[1].includes('t="s"')?ss[+val]:val==null?texts(c[2]):xml(val)
-}
-if(row.A&&row.A!='الرقم المرجعي')cb(row)
-}
-}
-let map=new Map,seen=new Set
-function date(s){return !s?'':Number(s)>10000&&Number(s)<100000?new Date((Math.floor(+s)-25569)*86400000).toISOString().slice(0,10):s.slice(0,10).replaceAll('/','-')}
-await sheet('جميع المنافسات',r=>{
-let dt=date(r.I)
-if(!/^\d{4}-(0[1-9]|1[012])-\d\d$/.test(dt)||!r.B||map.has(r.A))throw Error('تحقق من تواريخ النشر والأرقام المرجعية وتنسيق الملف')
-map.set(r.A,[r.A,r.B,r.C||'',r.D,r.F,dt,mask(r),[],0,false,r.R,date(r.K),r.P,r.N,[]])
-})
-await sheet('تفاصيل الترسيات',r=>{
-let t=map.get(r.A),v=Math.round(100*Number((r.G||r.F||'').replaceAll(',',''))),key=r.A+'|'+r.E
-if(!t||!r.E||!(r.G||r.F)||!Number.isSafeInteger(v)||v<0||seen.has(key))throw Error('ترسية مكررة أو غير صالحة عند المرجع '+r.A)
-seen.add(key);t[7].push([r.E,v])
-})
-await sheet('العروض المنشورة',r=>{let t=map.get(r.A);if(t&&r.C){t[14].push([r.C,r.F||'—']);t[8]++;if(r.C==AF)t[9]=true}})
-if([...map.values()].some(t=>new Set(t[14].map(x=>x[0])).size!=t[8]||t[7].some(([k])=>!t[14].some(x=>x[0]==k))))throw Error('راجع أسماء الفائزين وتكرار المشاركات في العروض المنشورة');if(!map.size)throw Error('لا توجد منافسات')
-return [...map.values()]
-}
 function dates(){
 let d=data.map(t=>t[5]).sort(),lo=d[0],hi=d.at(-1)
 $('range').textContent='بيانات منصة اعتماد السعودية  •  '+lo+'  —  '+hi
 $('start').defaultValue=lo;$('end').defaultValue=hi
 $('year').innerHTML='<option value="">كل السنوات</option>'+[...new Set(d.map(x=>x.slice(0,4)))].map(y=>'<option>'+y+'</option>').join('')
 }
-async function importData(file){
-if(!file)return
-$('status').textContent='جار فحص الملف ومطابقة المراجع…';$('load').disabled=true
-try{
-let next=await workbook(file);data=next;dates();resetAll();$('save').hidden=false
-$('status').textContent='تم عرض '+fmt(data.length)+' منافسة محليا. لنشرها نزّل الصفحة المحدثة وارفعها باسم index.html إلى مستودعك.'
-}catch(e){$('status').textContent=e.message}
-finally{$('load').disabled=false;$('load').value=''}
-}
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-async function saveSite(){
-let b=new Uint8Array(await new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),s=''
-for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode(...b.subarray(i,i+16384))
-clean.querySelector('#data').textContent=btoa(s)
-download(new Blob(['<!doctype html>',clean.outerHTML],{type:'text/html;charset=utf-8'}),'index.html')
-}
 function exportData(list,headers,records,filename='Etimad_Export.xlsx'){
 let keys=['الرقم المرجعي','المنافسة','الجهة','النشر','الحالة','النشاط','الفائز','قيمة الترسية بالريال','العروض','مكان التنفيذ','رابط اعتماد']
 let line=(a,i)=>'<row r="'+i+'">'+a.map((x,j)=>'<c r="'+String.fromCharCode(65+j)+i+'" '+(typeof x=='number'?'t="n"><v>'+x+'</v>':'t="inlineStr"><is><t>'+esc(x).replace(/[\x00-\x08\x0b-\x1f]/g,'')+'</t></is>')+'</c>').join('')+'</row>'
