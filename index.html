@@ -127,16 +127,27 @@ article,[role=button],#cash{cursor:pointer}article:hover,.af .row[role]:hover{ba
  .owner-actions{width:100%}
  .owner-actions>*{flex:1;justify-content:center;text-align:center;line-height:1.3}
 }
-</style><main><a class="ux-skip" href="#workspaceStart" onclick="document.getElementById('workspaceStart').focus();return false">انتقل إلى المحتوى</a><header class="portal-header"><div><h1>مرصد المنافسات <span class="gold">الحكومية</span></h1><small id="range">المصدر: منصة اعتماد &nbsp; • &nbsp; 1 يناير – 18 ديسمبر 2026</small></div><div class="row author" dir="ltr"><div class="logo">MS</div><div>Mohamed Safwat<small>TENDER INTELLIGENCE</small></div></div><div class="portal-settings"><div class="portal-prefs" aria-label="لغة العرض" lang="en" dir="ltr"><button type="button" id="langAr" lang="ar" onclick="portalLang('ar')" aria-pressed="true">العربية</button><button type="button" id="langEn" onclick="portalLang('en')" aria-pressed="false">English</button></div><div class="portal-prefs" aria-label="المظهر"><button type="button" id="themeLight" onclick="portalTheme('light')" aria-pressed="false">فاتح</button><button type="button" id="themeDark" onclick="portalTheme('dark')" aria-pressed="true">غامق</button></div></div></header><nav class="workspace-tab" aria-label="أقسام المرصد"><a href="#overview" data-workspace-link="overview">نظرة عامة</a><a href="#tenders" data-workspace-link="tenders">المنافسات</a><a href="#agencies" data-workspace-link="agencies">الجهات الحكومية</a><a href="#companies" data-workspace-link="companies">الشركات</a></nav><section id="quickFind" aria-label="البحث في المنافسات"><form onsubmit="jumpToRegister();return false"><label for="search">البحث في المنافسات <input type="search" id="search" placeholder="الرقم المرجعي، اسم المنافسة، الجهة أو المورد"></label><button class="gold" type="submit">عرض النتائج</button><div class="portal-intel-actions"><button id="openSmart" class="gold" type="button" aria-haspopup="dialog" aria-controls="smartModal" onclick="jumpToSmart()">التحليل الذكي</button><button type="button" id="openDecision" aria-haspopup="dialog" aria-controls="decisionDialog" onclick="decisionOpen()">اسأل المرصد</button><button type="button" id="openPricing" aria-haspopup="dialog" aria-controls="decisionDialog" onclick="portalPricing()">مرجع قيم الترسيات</button></div></form><small id="quickCount" role="status" aria-live="polite"></small><p id="syncFresh"></p></section><section id="ownerWorkspace" aria-labelledby="ownerTitle"><div class="owner-bar"><div><h2 id="ownerTitle">إدارة المرصد</h2><p>العرض والتحليل متاحان للجميع. تحديث البيانات يتطلب تطبيق اعتماد على Windows وصلاحية النشر. أداة تقييم العروض والتسعير متاحة للمالك بعد تسجيل الدخول.</p></div><div class="owner-actions"><button id="ownerSync" type="button" onclick="portalOpenSync()">تحديث من اعتماد</button><a href="https://safwat-bid-advisor-26.moistwasp1.chatgpt.site/" target="_blank" rel="noopener noreferrer">تقييم العروض والتسعير ↗</a></div></div><p id="ownerStatus" role="status" aria-live="polite" hidden></p></section>
+</style><style id="sample-ui-style">
+#sampleHub{margin:.5rem 0 .7rem;padding:.63rem .8rem;border-radius:12px}#sampleHub .owner-actions{margin:0;flex:none}
+#sampleHub h2{font-size:1rem}#sampleHub p,#sampleDialog p{font-size:.87rem;color:inherit}
+#sampleDialog{width:min(760px,calc(100% - 20px));max-height:88dvh}
+#sampleDialog table{min-width:560px}
+#sampleDialog input{margin:.45rem 0;width:100%;height:auto;min-height:44px}
+#sampleResult{margin-top:.65rem}
+.sample-counters{display:flex;gap:.35rem 1rem;flex-wrap:wrap;margin:.55rem 0}
+.sample-counters>div{padding:.36rem .6rem;border:1px solid #aa8eca;border-radius:.6rem}
+#sampleState{min-height:1.4em;margin:.4rem 0}
+@media(max-width:600px){#sampleHub .owner-actions{width:100%;flex:1 1 100%}#sampleHub h2{margin:0}}
+</style><style id="coverage-cards">#stats{grid-template-columns:repeat(5,minmax(0,1fr))}#stats article{overflow-wrap:anywhere}#stats article[data-coverage] small:last-child{color:#ffe09a}[data-theme=light] #stats article[data-coverage] small:last-child{color:#4d2879}@media(max-width:1100px){#stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:670px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stats article[data-coverage]{grid-column:1/-1}}</style><main><a class="ux-skip" href="#workspaceStart" onclick="document.getElementById('workspaceStart').focus();return false">انتقل إلى المحتوى</a><header class="portal-header"><div><h1>مرصد المنافسات <span class="gold">الحكومية</span></h1><small id="range">المصدر: منصة اعتماد &nbsp; • &nbsp; 1 يناير – 18 ديسمبر 2026</small></div><div class="row author" dir="ltr"><div class="logo">MS</div><div>Mohamed Safwat<small>TENDER INTELLIGENCE</small></div></div><div class="portal-settings"><div class="portal-prefs" aria-label="لغة العرض" lang="en" dir="ltr"><button type="button" id="langAr" lang="ar" onclick="portalLang('ar')" aria-pressed="true">العربية</button><button type="button" id="langEn" onclick="portalLang('en')" aria-pressed="false">English</button></div><div class="portal-prefs" aria-label="المظهر"><button type="button" id="themeLight" onclick="portalTheme('light')" aria-pressed="false">فاتح</button><button type="button" id="themeDark" onclick="portalTheme('dark')" aria-pressed="true">غامق</button></div></div></header><nav class="workspace-tab" aria-label="أقسام المرصد"><a href="#overview" data-workspace-link="overview">نظرة عامة</a><a href="#tenders" data-workspace-link="tenders">المنافسات</a><a href="#agencies" data-workspace-link="agencies">الجهات الحكومية</a><a href="#companies" data-workspace-link="companies">الشركات</a></nav><section id="quickFind" aria-label="البحث في المنافسات"><form onsubmit="jumpToRegister();return false"><label for="search">البحث في المنافسات <input type="search" id="search" placeholder="الرقم المرجعي، اسم المنافسة، الجهة أو المورد"></label><button class="gold" type="submit">عرض النتائج</button><div class="portal-intel-actions"><button id="openSmart" class="gold" type="button" aria-haspopup="dialog" aria-controls="smartModal" onclick="jumpToSmart()">التحليل الذكي</button><button type="button" id="openDecision" aria-haspopup="dialog" aria-controls="decisionDialog" onclick="decisionOpen()">اسأل المرصد</button><button type="button" id="openPricing" aria-haspopup="dialog" aria-controls="decisionDialog" onclick="portalPricing()">مرجع قيم الترسيات</button></div></form><small id="quickCount" role="status" aria-live="polite"></small><p id="syncFresh"></p></section><section id="sampleHub" aria-labelledby="sampleHeading"><div class="owner-bar"><div><h2 id="sampleHeading">معاينة بيانات Excel</h2><p>تنزيل القالب واستعراض ملفك محليًا، دون تعديل السجل العام.</p></div><div class="owner-actions"><a id="sampleDownload" download="etimad-register-template.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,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">تنزيل قالب Excel</a><button id="sampleOpen" type="button" aria-haspopup="dialog" aria-controls="sampleDialog" onclick="$('sampleDialog').showModal()">معاينة ملف Excel</button></div></div></section><section id="ownerWorkspace" aria-labelledby="ownerTitle"><div class="owner-bar"><div><h2 id="ownerTitle">إدارة المرصد</h2><p>العرض والتحليل متاحان للجميع. تحديث البيانات يتطلب تطبيق اعتماد على Windows وصلاحية النشر. أداة تقييم العروض والتسعير متاحة للمالك بعد تسجيل الدخول.</p></div><div class="owner-actions"><button id="ownerSync" type="button" onclick="portalOpenSync()">تحديث من اعتماد</button><a href="https://safwat-bid-advisor-26.moistwasp1.chatgpt.site/" target="_blank" rel="noopener noreferrer">تقييم العروض والتسعير ↗</a></div></div><p id="ownerStatus" role="status" aria-live="polite" hidden></p></section>
 <details id="filtersBox"><summary>عوامل التصفية <span id="uxFilterTag" class="ux-filter-status"></span></summary><section><form id="filters" onsubmit="return false">
 <label>نطاق المنافسة<select id="scope"><option value="0">كل المنافسات</option><option value="2">إنترنت الأشياء الصناعي (IoT)</option><option value="14">التقنية والاتصالات وIoT</option><option value="4">تقنية المعلومات</option><option value="8">الاتصالات</option></select></label>
 <details class="ux-custom-dates"><summary>نطاق زمني مخصص</summary><label>تاريخ النشر من<input type="date" id="start" value="2026-01-01"></label><label>تاريخ النشر إلى<input type="date" id="end" value="2026-12-18"></label></details>
-<label>الفترة<select id="period"><option value="">كل الفترات</option></select></label><label>الحالة المسجلة<select id="statusFilter"><option value="">كل الحالات</option><option value="live">نشطة عند آخر تحديث</option><option value="open">فتح العروض</option><option value="review">فحص العروض</option><option value="award">مرحلة الترسية</option><option value="winner">ترسية بفائز مؤكد</option><option value="unknown">حالة غير متحققة</option></select></label>
+<label>الفترة<select id="period"><option value="">كل الفترات</option></select></label><label>الحالة المسجلة<select id="statusFilter"><option value="">كل الحالات</option><option value="live">نشطة عند آخر تحديث</option><option value="open">فتح العروض</option><option value="review">فحص العروض</option><option value="award">مرحلة الترسية</option><option value="winner">ترسية بفائز مؤكد</option><option value="no-winner">بلا فائز مسجل</option><option value="announced-no-winner">ترسية معلنة دون اسم فائز</option><option value="unknown">حالة غير متحققة</option></select></label>
 <label>قيمة الترسية لكل فائز<select id="limit"><option value="0">كل القيم</option><option value="1">أكثر من مليون ريال</option><option value="5">أكثر من 5 ملايين ريال</option><option value="10">أكثر من 10 ملايين ريال</option></select></label>
 <nav><select id="year" style="width:auto;margin:0" aria-label="السنة"></select><label><input id="west" type=checkbox>المنطقة الغربية فقط</label><input id="won" type="checkbox" hidden aria-label="تصفية حسب وجود فائز منشور"><button type="button" onclick="clearPublicFilters()">مسح عوامل التصفية</button></nav></form></section></details>
 <section id="activeFilters" aria-labelledby="activeFiltersTitle"><h2 id="activeFiltersTitle">عوامل التصفية المطبقة</h2><div id="filterChips"></div><p id="filterScopeMessage" role="status" aria-live="polite" aria-atomic="true">عرض كامل السجل المتاح</p><button type="button" id="clearActiveFilters" hidden onclick="clearPublicFilters(true)">مسح الكل</button></section><div id="workspaceStart" tabindex="-1"></div><div data-workspace="overview"><div class="workspace-intro"><h2>نظرة عامة على السوق</h2><p>مؤشرات مستندة إلى البيانات المنشورة على منصة اعتماد.</p></div><div id="stats">جارٍ تحميل البيانات…</div><div class="grid hero"><section><div class="flex"><h2>اتجاهات المنافسات حسب فترة النشر</h2><div class="tab"><button id="mo" onclick="mode(false)">شهري</button><button id="qu" onclick="mode(true)">ربع سنوي</button></div><select id="metric" aria-label="المؤشر"><option>قيمة الترسيات المنشورة</option><option>عدد المنافسات المنشورة</option><option>المنافسات ذات الفائز المنشور</option></select></div><p id="chartUnit" class="ux-legend"></p><div class="chart uxChartFrame" aria-label="المؤشر حسب فترة نشر المنافسة"><div id="bars"></div></div><small id="note" class="ux-page-message"></small></section></div></div><div data-workspace="tenders" hidden><section id="register"><div class="flex"><h2>سجل المنافسات</h2><div class="ux-register-actions"><button type="button" onclick="showSnapshotOpportunities()">الفرص المرصودة</button><button type="button" onclick="exportData(views.list)">تصدير النتائج (Excel)</button></div><span id="result" role="status"></span></div><div id="list"></div></section></div><div data-workspace="agencies" hidden><section id="agencyRanks" aria-labelledby="agencyRankTitle"><div class="flex agency-rank-heading"><div><h2 id="agencyRankTitle">الجهات الحكومية</h2><small>اختر جهة للاطلاع على توزيع المنافسات شهريًا وتفاصيل الترسيات المنشورة. يخضع الترتيب لعوامل التصفية الحالية.</small></div></div><div class="agency-rank-grid"><div class="agency-rank-card"><h3>أعلى 5 جهات بعدد المنافسات المنشورة</h3><div id="agencyRankCount"></div></div><div class="agency-rank-card"><h3>أعلى 5 جهات بقيمة الترسيات المنشورة</h3><div id="agencyRankValue"></div></div></div></section></div><div data-workspace="companies" hidden><div class="workspace-intro"><h2>دليل الشركات</h2><p>استكشف الموردين حسب مشاركاتهم ونتائج الترسيات المنشورة.</p></div><div class="company-switch" aria-label="نطاق دليل الشركات"><button type="button" data-company-target="all" aria-pressed="true" onclick="companyView('all')">جميع القطاعات</button><button type="button" data-company-target="technology" aria-pressed="false" onclick="companyView('technology')">قطاع التقنية</button></div><div data-company-view="all"><div class="flex tops"><h2>الموردون المشاركون</h2><div class="flex"><button onclick="offers(rows)">العروض المنشورة</button><button class="gold" onclick="directory(pool)">دليل الموردين · <span id="dirCount"></span></button></div></div><div class="grid"><section><h2>أعلى 10 شركات بعدد المنافسات الفائزة</h2><small>اختر الشركة لعرض منافساتها وقيمة كل ترسية</small><button class="txt" onclick="directory(pool,true,'rows',true)">القائمة والتصدير ←</button><div id="count"></div></section><section><h2>أعلى 10 شركات بقيمة الترسيات</h2><small>إجمالي الترسية بالريال بصرف النظر عن عدد المنافسات</small><button class="txt" onclick="directory(pool,true,'money',true)">القائمة والتصدير ←</button><div id="money"></div></section></div></div><div data-company-view="technology" hidden><div class="flex tops"><div><h2 class="gold">المنافسات التقنية</h2><small>تقنية المعلومات والاتصالات وإنترنت الأشياء الصناعي ضمن الفلاتر المختارة • التصنيف حسب نشاط المنافسة ونطاقها</small></div><button onclick="directory(techPool)">دليل المشاركين في التقنية</button></div>
 <div class="grid"><section><h2>أعلى 10 شركات تقنية بعدد مرات الفوز</h2><button class="txt" onclick="directory(techPool,true,'rows',true)">القائمة والتصدير ←</button><div id="tc"></div></section><section><h2>أعلى 10 شركات تقنية بقيمة الترسيات</h2><button class="txt" onclick="directory(techPool,true,'money',true)">القائمة والتصدير ←</button><div id="tm"></div></section></div></div></div><footer><details id="methodNote"><summary>مصدر البيانات</summary><div>إعداد وتصميم محمد صفوت &nbsp; • &nbsp; تحليل مستقل لبيانات اعتماد المنشورة</div></details></footer></main>
-<dialog id="decisionDialog" aria-labelledby="decisionTitle">
+<dialog id="sampleDialog" aria-labelledby="sampleTitle"><div class="flex"><h2 id="sampleTitle">معاينة ملف Excel</h2><button type="button" onclick="$('sampleDialog').close()">إغلاق ×</button></div><p>يُقرأ الملف داخل هذا المتصفح فقط. لا يُرسل أو يُحفظ، ولا يستبدل بيانات المرصد.</p><label for="sampleFile">اختر ملف Excel (.xlsx)</label><input id="sampleFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onchange="samplePreview(this.files[0])"><p id="sampleState" role="status" aria-live="polite"></p><div id="sampleResult"></div></dialog><dialog id="decisionDialog" aria-labelledby="decisionTitle">
 <div class="decision-head"><div class="flex"><h2 id="decisionTitle">اسأل المرصد</h2><button type="button" id="decisionClose" onclick="$('decisionDialog').close()">إغلاق ×</button></div><p>مساعد قرار يستند إلى بيانات المنافسات والترسيات المنشورة على اعتماد.</p></div>
 <div class="decision-body">
 <form id="decisionForm" onsubmit="decisionAsk();return false">
@@ -168,7 +179,8 @@ if(a.length){n++;z.values[2]++}
 for(let x of a){let [key,v]=x;cash+=v;z.values[0]+=v;if(!companies.has(key))companies.set(key,{key,sum:0,rows:[]});let c=companies.get(key);c.sum+=v;c.rows.push({t,a:[x]})}
 }
 let cards=[['المنافسات',fmt(rows.length),fmt(bids)+' عرض منشور','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'],['منافسات بفائز مؤكد',fmt(n),(rows.length?100*n/rows.length:0).toFixed(1)+'% من المنافسات','M4 12l5 5L20 6'],['قيمة الترسيات',short(cash),money(cash)+' ر.س','M3 5h18v14H3zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0'],['الشركات الفائزة',fmt(companies.size),'حسب الاسم المنشور','M3 21h18M5 21V3h10v18M15 9h5v12M8 7h4M8 11h4M8 15h4']]
-$('stats').innerHTML=cards.map(([l,v,s,d],i)=>'<article><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+d+'"/></svg><small>'+l+'</small><b class="'+(i==2?'gold':'')+'">'+v+'</b><small>'+s+'</small></article>').join('')
+ cards.push(['منافسات بلا فائز مسجل',fmt(rows.filter(({t})=>!t[7].length).length),'اضغط لعرض الحالات والمنافسات','M4 4h16v16H4zM8 9h8M8 13h8']);
+ $('stats').innerHTML=cards.map(([l,v,s,d],i)=>'<article'+(i===4?' data-coverage':'')+'><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+d+'"/></svg><small>'+l+'</small><b class="'+(i==2?'gold':'')+'">'+v+'</b><small>'+s+'</small></article>').join('')
 $('mo').className=quarter?'':'on';$('qu').className=quarter?'on':'';$('mo').setAttribute('aria-pressed',String(!quarter));$('qu').setAttribute('aria-pressed',String(quarter))
 let max=Math.max(...periods.map(z=>z.values[metric]),0)
 $('bars').innerHTML=periods.map(({label,values},i)=>{const v=values[metric],pct=(v/(max||1))*100;const full=metric?fmt(v):money(v)+' ريال سعودي';return '<button type="button" class="ux-bar '+(v&&v===max?'peak':'')+'" onclick="periodDetail('+i+')" aria-label="'+esc(label+': '+full)+'" title="'+esc(label+': '+full)+'"><span class="ux-bar-label">'+esc(label)+'</span><span class="ux-bar-track" aria-hidden="true"><span class="ux-bar-fill" style="--bar-pct:'+pct.toFixed(3)+'%"></span></span><b class="ux-bar-value" dir="ltr">'+uxChartValue(v,metric)+'</b></button>'}).join('')
@@ -225,6 +237,7 @@ function profile(key,m=pool,tab='profile'){
  push(view)
 }
 function stat(i){
+ if(i===4)return missingDashboard();
  let r=rows.filter(r=>r.a.length)
  if(i==3)return directory(pool,true,'rows')
  if(i==2)r.sort((a,b)=>amount(b)-amount(a))
@@ -362,7 +375,7 @@ function dayIndex(v){
 }
 function stageMatch(t,stage){
  const s=norm(t[3]||'');
- return !stage||(stage==='live'&&s==='نشطه')||(stage==='open'&&s.includes('فتح العروض'))||
+ return !stage||(stage==='no-winner'&&!t[7].length)||(stage==='announced-no-winner'&&!t[7].length&&missingKey(t)==='announced')||(stage==='live'&&s==='نشطه')||(stage==='open'&&s.includes('فتح العروض'))||
  (stage==='review'&&s.includes('فحص العروض'))||
  (stage==='award'&&s.includes('مرحله الترسيه'))||
  (stage==='winner'&&t[7].length>0)||(stage==='unknown'&&s.includes('غير متحقق'));
@@ -836,6 +849,7 @@ function decisionAsk(){
  if(!hx.ready){decisionShow('البيانات لم تُحمَّل بعد. أعد المحاولة بعد ظهور السجل.','');return}
  const raw=$('decisionQ').value.trim(),q=dcNorm(portalPrompt(raw));
  if(!q){decisionReset();return}
+ if(missingAsk(q)){missingQuestion(q);return}
  const ref=q.match(/\b\d{10,16}\b/)?.[0];
  if(ref||decisionState.last?.ref&&/^(?:و|ثم)?\s*(?:بكام|مين كسبها|كم قيمتها|قيمه الترس|مين فاز)/.test(q)){
   const id=ref||decisionState.last.ref,t=data.find(t=>String(t[0])===id);
@@ -894,7 +908,7 @@ function portalI18n(raw){
  const str=String(raw),v=str.trim();
  if(!v||!portalRTL.test(v))return str;
  let x=portalEnglish.get(v);
- if(x!==undefined)return str.replace(v,x);
+ if(x!==undefined)return str.replace(v,x); const m=v.match(/^([\d,.]+) منافسة بلا فائز مسجل$/);if(m)return str.replace(v,m[1]+' tenders without a recorded winner');
  const award=v.match(/^(.+?) — ([\d,.]+) ريال سعودي$/);if(award)return str.replace(v,award[1]+' — SAR '+award[2]);
  const pats=[
  [/^المصدر: منصة اعتماد\s*•\s*(\d{4}-\d\d-\d\d)\s*—\s*(\d{4}-\d\d-\d\d)$/,(_,a,b)=>'Source: Etimad · '+a+' to '+b],
@@ -1010,7 +1024,7 @@ function portalPricing(){
 }
 function portalPrompt(q){
  if(!/[a-z]/i.test(q))return q;
- return q.replace(/\b(?:when should (?:we|i) prepare|when to prepare|when is the best time|preparation|plan for|what should (?:we|i) target|priorities)\b/gi,' إمتى أجهز ')
+ return q.replace(/\b(?:without a recorded winner|without a winner|no recorded winner|no winner)\b/gi,' بلا فائز مسجل ').replace(/\b(?:when should (?:we|i) prepare|when to prepare|when is the best time|preparation|plan for|what should (?:we|i) target|priorities)\b/gi,' إمتى أجهز ')
  .replace(/\b(?:top|rank|highest)\b/gi,' أعلى ')
  .replace(/\b(?:by value|award value|published awards? by value)\b/gi,' قيمة الترسيات ')
  .replace(/\b(?:by count|number of tenders|by tenders)\b/gi,' بالعدد ')
@@ -1032,6 +1046,189 @@ function portalInit(){
  });
  ob.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
 }
+
+
+const sampleWords=[
+ ['معاينة بيانات Excel','Excel Data Preview'],
+ ['تنزيل القالب واستعراض ملفك محليًا، دون تعديل السجل العام.','Download the template and preview your file locally without changing the public register.'],
+ ['تنزيل قالب Excel','Download Excel template'],
+ ['معاينة ملف Excel','Preview an Excel file'],
+ ['يُقرأ الملف داخل هذا المتصفح فقط. لا يُرسل أو يُحفظ، ولا يستبدل بيانات المرصد.','The file is read in this browser only. It is not sent or saved and does not replace the public register.'],
+ ['اختر ملف Excel (.xlsx)','Choose an Excel file (.xlsx)'],
+ ['جارٍ التحقق من الملف…','Checking the workbook…'],
+ ['تمت قراءة الملف محليًا.','Workbook loaded locally.'],
+ ['بيانات نموذجية للتدريب','Example data for practice'],
+ ['المعاينة تعرض أول 20 منافسة.','This preview shows the first 20 tenders.'],
+ ['الملف غير صالح أو غير مطابق للقالب.','The workbook could not be read or does not match the template.'],
+ ['الحد الأقصى للمعاينة 10 ميجابايت.','The preview limit is 10 MB.'],
+ ['الرقم المرجعي','Reference'],
+ ['اسم المنافسة','Tender'],
+ ['الجهة','Authority'],
+ ['تاريخ النشر','Publication date'],
+ ['عدد العروض','Bid count'],
+ ['الترسية (ر.س)','Award (SAR)']
+];
+for(const [a,b] of sampleWords)portalEnglish.set(a,b);
+function sampleFail(code,sheet=''){const e=Error(code);e.sheet=sheet;throw e}
+async function sampleRead(file){
+ if(file.size>10*1024*1024)sampleFail('size');
+ const bytes=await file.arrayBuffer(),v=new DataView(bytes),dec=new TextDecoder(),dir=new Map();
+ const u=i=>v.getUint16(i,true), l=i=>v.getUint32(i,true);
+ if(bytes.byteLength<22)sampleFail('invalid');
+ let foot=-1;
+ for(let i=bytes.byteLength-22,stop=Math.max(0,i-65535);i>=stop;i--)if(l(i)===0x06054b50&&i+22+u(i+20)===bytes.byteLength){foot=i;break}
+ if(foot<0||u(foot+4)!==0||u(foot+6)!==0||u(foot+10)>300)sampleFail('invalid');
+ for(let k=0,p=l(foot+16);k<u(foot+10);k++){
+  if(p+46>foot||l(p)!==0x02014b50)sampleFail('invalid');
+  const n=u(p+28),m=u(p+30),c=u(p+32),off=l(p+42),size=l(p+24),cl=l(p+20),type=u(p+10);
+  if(p+46+n+m+c>foot||off+30>p||l(off)!==0x04034b50)sampleFail('invalid');
+  const name=dec.decode(new Uint8Array(bytes,p+46,n)), start=off+30+u(off+26)+u(off+28);
+  if(start+cl>p||dir.has(name))sampleFail('invalid');
+  dir.set(name,{start,cl,size,type});p+=46+n+m+c;
+ }
+ let budget=56*1024*1024;
+ async function xmlFile(path){
+  const item=dir.get(path);
+  if(!item||item.size>25*1024*1024||item.size>budget||![0,8].includes(item.type))sampleFail('invalid');
+  const part=new Blob([bytes.slice(item.start,item.start+item.cl)]);
+  let source;
+  if(!item.type){if(item.cl!==item.size)sampleFail('invalid');source=await part.text();}
+  else{
+   const rd=part.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+   let length=0, str='';const decoder=new TextDecoder();
+   for(;;){
+    const x=await rd.read();if(x.done)break;
+    length+=x.value.byteLength;if(length>item.size){await rd.cancel();sampleFail('invalid')}
+    str+=decoder.decode(x.value,{stream:true});
+   }
+   if(length!==item.size)sampleFail('invalid');
+   source=str+decoder.decode();
+  }
+  budget-=item.size;
+  if(/<!DOCTYPE|<!ENTITY/i.test(source))sampleFail('invalid');
+  const doc=new DOMParser().parseFromString(source,'application/xml');
+  if(doc.getElementsByTagName('parsererror').length)sampleFail('invalid');
+  return doc;
+ }
+ const tags=(el,name)=>Array.from(el.getElementsByTagNameNS('*',name));
+ const strings=dir.has('xl/sharedStrings.xml')?tags(await xmlFile('xl/sharedStrings.xml'),'si').map(el=>tags(el,'t').map(n=>n.textContent).join('')):[];
+ const book=await xmlFile('xl/workbook.xml'),rels=await xmlFile('xl/_rels/workbook.xml.rels');
+ async function rows(name,needs){
+  const sh=tags(book,'sheet').find(x=>x.getAttribute('name')===name),rid=sh?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||sh?.getAttribute('r:id');
+  const relation=rid&&tags(rels,'Relationship').find(x=>x.getAttribute('Id')===rid);
+  let path=relation?.getAttribute('Target')||'';
+  if(!relation||relation.getAttribute('TargetMode')==='External')sampleFail('sheet',name);
+  path=path.startsWith('/')?path.slice(1):'xl/'+path;
+  if(!/^xl\/worksheets\/[-a-zA-Z0-9_]+\.xml$/.test(path))sampleFail('sheet',name);
+  const readRows=tags(await xmlFile(path),'row');
+  if(!readRows.length||readRows.length>120000)sampleFail('sheet',name);
+  const table=readRows.map(r=>{
+   const row={};
+   for(const cell of tags(r,'c')){
+    const key=cell.getAttribute('r')?.match(/^[A-Z]{1,3}/)?.[0],type=cell.getAttribute('t'),val=tags(cell,'v')[0]?.textContent;
+    if(!key||!needs.includes(key))continue;
+    row[key]=String(type==='s'?strings[Number(val)]??'':type==='inlineStr'?tags(cell,'t').map(x=>x.textContent).join(''):val??'').trim().slice(0,1800);
+   }
+   return row;
+  });
+  if(table.shift()?.A!=='الرقم المرجعي')sampleFail('sheet',name);
+  return table.filter(r=>Object.values(r).some(Boolean));
+ }
+ const ns='جميع المنافسات',ws='تفاصيل الترسيات',bs='العروض المنشورة';
+ const tenders=await rows(ns,['A','B','C','I']), awards=await rows(ws,['A','E','F','G']), bids=await rows(bs,['A','C','D']);
+ const readDate=value=>{
+  const text=String(value??'').replaceAll('/','-'), n=Number(text);
+  const d=Number.isFinite(n)&&n>10000&&n<100000?new Date((Math.floor(n)-25569)*86400000).toISOString().slice(0,10):text.slice(0,10);
+  if(!/^\d{4}-\d\d-\d\d$/.test(d))return '';
+  const x=new Date(d+'T00:00:00Z');return Number.isFinite(+x)&&x.toISOString().slice(0,10)===d?d:'';
+ };
+ const amount=x=>{if(!String(x??'').trim())return null;const n=Number(x.replaceAll(',',''));return n>=0&&Number.isSafeInteger(Math.round(n*100))?Math.round(n*100):null};
+ const index=new Map();
+ for(const t of tenders){
+  const day=readDate(t.I);
+  if(!/^[0-9A-Za-z_-]{1,45}$/.test(t.A??'')||!t.B||!day||index.has(t.A))sampleFail('sheet',ns);
+  index.set(t.A,{ref:t.A,title:t.B,agency:t.C||'—',day,bids:new Set(),winners:new Set(),sum:0});
+ }
+ if(!index.size)sampleFail('sheet',ns);
+ for(const x of bids){const t=index.get(x.A);if(!t||!x.C||t.bids.has(x.C)||x.D&&amount(x.D)===null)sampleFail('sheet',bs);t.bids.add(x.C)}
+ for(const x of awards){const t=index.get(x.A),n=amount(x.G||x.F);if(!t||!x.E||t.winners.has(x.E)||n===null||!t.bids.has(x.E)||!Number.isSafeInteger(t.sum+n))sampleFail('sheet',ws);t.winners.add(x.E);t.sum+=n}
+ return [...index.values()];
+}
+let sampleRun=0;
+async function samplePreview(file){
+ const n=++sampleRun, result=$('sampleResult'), state=$('sampleState');
+ result.replaceChildren();if(!file){state.textContent='';return}
+ state.textContent='جارٍ التحقق من الملف…';
+ try{
+  const records=await sampleRead(file);if(n!==sampleRun)return;
+  const summary=document.createElement('div');summary.className='sample-counters';
+  for(const [name,val] of [['المنافسات',records.length],['العروض المنشورة',records.reduce((s,x)=>s+x.bids.size,0)],['منافسات بفائز مؤكد',records.filter(x=>x.winners.size).length]]){
+   const d=document.createElement('div');const s=document.createElement('small');s.textContent=name;const b=document.createElement('strong');b.textContent=fmt(val);d.append(s,b);summary.append(d);
+  }
+  const scroll=document.createElement('div'),table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+  scroll.className='scroll';
+  for(const h of ['الرقم المرجعي','اسم المنافسة','الجهة','تاريخ النشر','عدد العروض','الترسية (ر.س)']){const th=document.createElement('th');th.scope='col';th.textContent=h;head.append(th)}
+  for(const t of records.slice(0,20)){
+   const row=body.insertRow();
+   [t.ref,t.title,t.agency,t.day,fmt(t.bids.size),t.winners.size?money(t.sum):'—'].forEach((value,i)=>{
+    const td=row.insertCell();td.textContent=value;if([1,2].includes(i))td.dataset.noI18n='true';else td.dir='ltr';
+   });
+  }
+  scroll.append(table);result.append(summary,scroll);
+  if(records.length>20){const hint=document.createElement('small');hint.textContent='المعاينة تعرض أول 20 منافسة.';result.append(hint)}
+  state.textContent=records.every(x=>/^99990000000[12]$/.test(x.ref))?'بيانات نموذجية للتدريب':'تمت قراءة الملف محليًا.';
+ }catch(e){
+  if(n!==sampleRun)return;
+  state.textContent=e.message==='size'?'الحد الأقصى للمعاينة 10 ميجابايت.':'الملف غير صالح أو غير مطابق للقالب.';
+  if(e.sheet){const note=document.createElement('small');note.textContent=e.sheet;result.append(note)}
+ }finally{if(n===sampleRun)$('sampleFile').value=''}
+}
+$('sampleDialog').addEventListener('close',()=>{sampleRun++;$('sampleFile').value='';$('sampleState').textContent='';$('sampleResult').replaceChildren()});
+
+
+const missingLabels=[['review','مرحلة فحص العروض'],['award','مرحلة الترسية'],['open','مرحلة فتح العروض'],['live','نشطة وقت التحديث'],['unknown','حالة غير متحققة'],['announced','ترسية معلنة دون اسم فائز'],['other','حالات أخرى']];
+function missingKey(t){
+ const s=norm(t[3]||'');
+ return s.includes('اعلان الترسيه')?'announced':s.includes('فحص العروض')?'review':s.includes('مرحله الترسيه')?'award':s.includes('فتح العروض')?'open':s==='نشطه'?'live':s.includes('غير متحقق')?'unknown':'other';
+}
+function missingGroups(scope){
+ const by=new Map(missingLabels.map(([key,name])=>[key,{key,name,rows:[]}]));
+ for(const r of scope)if(!r.t[7].length)by.get(missingKey(r.t)).rows.push({t:r.t,a:[]});
+ return [...by.values()].filter(x=>x.rows.length).sort((a,b)=>b.rows.length-a.rows.length);
+}
+function missingList(group){
+ const list=group.rows.slice().sort((a,b)=>b.t[5].localeCompare(a.t[5])||a.t[0].localeCompare(b.t[0]));
+ push({title:group.name, note:'حالة المنافسة وقت آخر تحديث. اختر المنافسة لعرض سجلها ورابط اعتماد.',head:['المنافسة','الجهة','الحالة المسجلة','تاريخ النشر'],cards:[['عدد المنافسات',fmt(list.length)]],rows:list.map(({t})=>[cell(t[1],()=>tender(t),t[0]),t[2],t[3],t[5]]),extraHead:['الرقم المرجعي','رابط اعتماد'],extra:i=>[list[i].t[0],list[i].t[10]]});
+}
+function missingDashboard(scope=rows,explicitNote=''){
+ const groups=missingGroups(scope),total=groups.reduce((s,x)=>s+x.rows.length,0);
+ push({title:'منافسات بلا فائز مسجل',note:explicitNote||'الحالات كما سجلت وقت آخر تحديث. عدم ظهور اسم فائز لا يعني عدم الترسية.',head:['الحالة المسجلة','عدد المنافسات','النسبة من المنافسات بلا فائز مسجل'],cards:[['عدد المنافسات',fmt(total)]],rows:groups.map(g=>[cell(g.name,()=>missingList(g)),cell(g.rows.length,()=>missingList(g),'',fmt(g.rows.length)),(100*g.rows.length/total).toFixed(1)+'%']),empty:'لا توجد منافسات بلا فائز مسجل ضمن النطاق الحالي.'});
+}
+function missingAsk(q){
+ return /بدون فائز|بلا فائز|من غير فائز|مش ظاهر (?:اسم )?الفائز|باقي المنافسات|بدون اسم فائز/.test(q)&&!/\b\d{10,16}\b/.test(q);
+}
+function missingQuestion(q){
+ const years=[...new Set(q.match(/\b20\d{2}\b/g)||[])];
+ if(years.length>1){dcClarify('حدّد سنة واحدة في الاستفسار.');return}
+ if(years.length&&!hx.years.has(years[0])){decisionShow('السنة '+years[0]+' غير مغطاة',dcCard('لا توجد بيانات منشورة لهذه السنة في المرصد',''));return}
+ const sectors=dcSectors(q); if(sectors.length>1){dcClarify('حدّد مجالًا واحدًا للحصول على نتيجة أدق.');return}
+ const all=(years.length?hx.years.get(years[0]):data).filter(t=>hxSectorMatch(t,sectors[0]||'all')&&(!/الغربيه/.test(q)||!!(t[6]&16)));
+ const scope=all.map(t=>({t,a:t[7]})),groups=missingGroups(scope),total=groups.reduce((s,x)=>s+x.rows.length,0);
+ decisionShow('الحالات كما سجلت وقت آخر تحديث',dcCard('منافسات بلا فائز مسجل',dcP(fmt(total)+' منافسة بلا فائز مسجل')+(groups.length?dcList(groups.map(g=>g.name+' — '+fmt(g.rows.length)+' منافسة')):''),'decision-outcome')+dcCard('ماذا يعني الرقم؟',dcP('عدم ظهور اسم فائز لا يعني عدم الترسية.')),[['عرض قائمة الحالات',()=>{$('decisionDialog').close();missingDashboard(scope)}]]);
+}
+const missingTranslations=[
+ ['منافسات بلا فائز مسجل','Tenders without a recorded winner'],['بلا فائز مسجل','No recorded winner'],
+ ['ترسية معلنة دون اسم فائز','Award announced; winner unnamed'],['نشطة وقت التحديث','Active at last update'],
+ ['حالات أخرى','Other statuses'],['مرحلة فحص العروض','Bid evaluation'],['مرحلة الترسية','Award stage'],['مرحلة فتح العروض','Bid opening'],
+ ['النسبة من المنافسات بلا فائز مسجل','Share of tenders without a recorded winner'],
+ ['الحالات كما سجلت وقت آخر تحديث. عدم ظهور اسم فائز لا يعني عدم الترسية.','Statuses are as recorded at the last update. No winner name does not mean no award.'],
+ ['حالة المنافسة وقت آخر تحديث. اختر المنافسة لعرض سجلها ورابط اعتماد.','Status at the last update. Open a tender for its record and Etimad link.'],
+ ['لا توجد منافسات بلا فائز مسجل ضمن النطاق الحالي.','No tenders without a recorded winner in the current scope.'],
+ ['الحالات كما سجلت وقت آخر تحديث','Statuses as recorded at last update'],['ماذا يعني الرقم؟','How to interpret this figure'],
+ ['عدم ظهور اسم فائز لا يعني عدم الترسية.','No winner name does not mean no award.'],['عرض قائمة الحالات','Open the status breakdown'],
+ ['اضغط لعرض الحالات والمنافسات','Open statuses and tenders']
+];
+for(const [a,b] of missingTranslations)portalEnglish.set(a,b);
 
 portalInit();
 async function init(){let bin=Uint8Array.from(atob($('data').textContent),c=>c.charCodeAt(0));data=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json();dates();resetAll();initHistory();updateWorkspace(false)
