@@ -5,7 +5,7 @@
 @media(max-width:600px){header{align-items:start;flex-direction:column-reverse;gap:14px}.author{font-size:14px}.logo{font-size:18px}.author small{font-size:10px}main{padding:16px 12px}section,article{padding:14px}#stats{gap:9px}article svg{display:none}article b{font-size:22px}article small{font-size:13px}form label:first-child{grid-column:1/-1}input,select{padding:6px;font-size:14px}.flex{gap:7px}.rank{font-size:14px}.chart>div{min-width:540px}h2{font-size:17px}}
 article,[role=button],#cash{cursor:pointer}article:hover,.af .row[role]:hover{background-color:#493266}.txt{background:none;border:none;color:#f6d999;text-align:right;padding:3px;white-space:normal;line-height:1.6}.txt:hover{text-decoration:underline}.txt small{font-size:13px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:14px 0}#cards button{text-align:right;background:#ffffff08;padding:12px;opacity:1}#cards b{color:#ffda89;font-size:clamp(16px,1.5vw,21px);overflow-wrap:anywhere}#cards button:not(:disabled):hover{border-color:#ffda89}#detail .scroll{max-height:45vh}#detail th{position:sticky;top:0;background:#34254e}#detail td:last-child{white-space:normal}dialog{width:min(1220px,97%);padding:22px}#name{font-size:19px}#query{width:min(100%,430px)}.tops{margin:8px 0 16px}#stats article:after{content:'↗';position:absolute;bottom:9px;left:9px;color:#cdb3ff}#tm i{background:#e8be74}#list td:last-child{white-space:normal}#stats article small{padding-left:10px}.scroll{scrollbar-color:#9270bc #211735}@media(max-width:650px){dialog{padding:12px}#cards{grid-template-columns:1fr 1fr}#detail table{min-width:570px}}
 #detail table:has(.amt) td:first-child{width:23%}#detail table:has(.amt) td:last-child{width:34%}.amt{display:flex;gap:5px;flex-wrap:wrap}.amt button{font:14px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#ffe2a5;background:#ffdb800d;border-color:#e7be6740;direction:ltr;padding:5px 9px}.amt button:hover{background:#704e91;border-color:#ffce70}#detail .scroll:has(.amt){max-height:48vh}#detail table:has(.amt) td:nth-child(5) button{font-weight:bold;color:white;white-space:nowrap}#detail table:has(.amt){min-width:820px}#stats article:last-child small:last-child{color:#f6d586}
-#quickFind{margin:.8rem 0;border-color:#8064a7;padding:1rem}#quickFind form{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}#quickFind label{flex:1;min-width:14rem}#quickFind input{margin:0;width:100%}#quickFind small,#smartPanel small{display:block;margin:.5rem 0;line-height:1.5}#smartPanel{min-width:0}#smartPanel .smart-meta{display:flex;gap:.55rem;flex-wrap:wrap}#smartPanel .smart-meta label{flex:1;min-width:9rem}#smartPanel h3{font-size:1.04rem;margin:.9rem 0 .45rem}#smartPanel ol{padding-inline-start:1.3rem;margin:.25rem 0}#smartPanel li{margin:.5rem 0}#smartPanel .smart-links button{text-align:start;white-space:normal;max-width:100%}#smartPanel p{line-height:1.6}.smart-warning{color:#f5cd7e}#syncFresh{margin:.55rem 0;color:#e4d3ff}</style><main><header><div><h1>مرصد المنافسات <span class="gold">الحكومية</span></h1><small id="range">بيانات منصة اعتماد السعودية &nbsp; • &nbsp; 1 يناير – 18 ديسمبر 2026</small></div><div class="row author" dir="ltr"><div class="logo">MS</div><div>Mohamed Safwat<small>TENDER INTELLIGENCE</small></div></div></header><section id="quickFind" aria-label="بحث سريع"><form onsubmit="jumpToRegister();return false"><label for="search">بحث سريع <input type="search" id="search" placeholder="رقم مرجعي، منافسة، شركة أو جهة"></label><button class="gold" type="submit">عرض النتائج</button><button type="button" onclick="jumpToSmart()">فرص من آخر سحبة</button></form><small id="quickCount" role="status" aria-live="polite"></small><p id="syncFresh"></p></section>
+#quickFind{margin:.8rem 0;border-color:#8064a7;padding:1rem}#quickFind form{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}#quickFind label{flex:1;min-width:14rem}#quickFind input{margin:0;width:100%}#quickFind small,#smartPanel small{display:block;margin:.5rem 0;line-height:1.5}#smartPanel{min-width:0}#smartPanel .smart-meta{display:flex;gap:.55rem;flex-wrap:wrap}#smartPanel .smart-meta label{flex:1;min-width:9rem}#smartPanel h3{font-size:1.04rem;margin:.9rem 0 .45rem}#smartPanel ol{padding-inline-start:1.3rem;margin:.25rem 0}#smartPanel li{margin:.5rem 0}#smartPanel .smart-links button{text-align:start;white-space:normal;max-width:100%}#smartPanel p{line-height:1.6}.smart-warning{color:#f5cd7e}#syncFresh{margin:.55rem 0;color:#e4d3ff}#historyLens{background:#211533;border:1px solid #624784;border-radius:13px;padding:.85rem;margin:.6rem 0 1.05rem}#historyLens p{margin:.5rem 0}.history-fields,.history-agency{display:flex;align-items:end;gap:.55rem;flex-wrap:wrap;margin:.5rem 0}.history-fields label,.history-agency label{flex:1;min-width:8rem}.history-fields label:first-child,.history-agency label{min-width:13rem}#historyLens input,#historyLens select{box-sizing:border-box;width:100%;margin:.15rem 0}#hxChips{display:flex;gap:.35rem;flex-wrap:wrap;margin:.35rem 0}#hxChips button{word-break:break-word}#hxHint{color:#f5cd7e}#historyLens .hx-stats{padding:.5rem;background:#382452;border-radius:8px;margin:.5rem 0}#historyLens h4{margin:.65rem 0 .25rem;color:#f3d9a2}#historyLens ul{padding-inline-start:1.2rem;margin:.35rem 0}.hx-rows{display:flex;gap:.45rem;flex-wrap:wrap}#historyLens details{margin-top:.6rem}#historyLens summary{cursor:pointer}</style><main><header><div><h1>مرصد المنافسات <span class="gold">الحكومية</span></h1><small id="range">بيانات منصة اعتماد السعودية &nbsp; • &nbsp; 1 يناير – 18 ديسمبر 2026</small></div><div class="row author" dir="ltr"><div class="logo">MS</div><div>Mohamed Safwat<small>TENDER INTELLIGENCE</small></div></div></header><section id="quickFind" aria-label="بحث سريع"><form onsubmit="jumpToRegister();return false"><label for="search">بحث سريع <input type="search" id="search" placeholder="رقم مرجعي، منافسة، شركة أو جهة"></label><button class="gold" type="submit">عرض النتائج</button><button type="button" onclick="jumpToSmart()">فرص من آخر سحبة</button></form><small id="quickCount" role="status" aria-live="polite"></small><p id="syncFresh"></p></section>
 <section><form id="filters" onsubmit="return false">
 <label>نطاق المنافسة<select id="scope"><option value="0">كل المنافسات</option><option value="2">إنترنت الأشياء الصناعي (IoT)</option><option value="14">التقنية والاتصالات وIoT</option><option value="4">تقنية المعلومات</option><option value="8">الاتصالات</option></select></label>
 <label>النشر من<input type=date id="start" value="2026-01-01"></label><label>إلى<input type=date id="end" value="2026-12-18"></label>
@@ -14,7 +14,7 @@ article,[role=button],#cash{cursor:pointer}article:hover,.af .row[role]:hover{ba
 <nav><select id="year" style="width:auto;margin:0" aria-label="السنة"></select><label><input id="west" type=checkbox>المنطقة الغربية فقط</label><label><input id="won" type=checkbox>بفائز مؤكد فقط</label><button type=button onclick="resetAll()">↻ &nbsp; إعادة ضبط</button></nav></form><div class="flex" style="border-top:1px solid #ffffff20;margin-top:12px;padding-top:12px"><details id="etimad-desktop-help"><summary style="cursor:pointer;color:#e9dafa">فتح برنامج اعتماد على Windows</summary><small id="etimad-launch-hint">لو برنامج Windows مش مثبت أو المتصفح منع فتحه، مش هيفتح. عرض الداشبورد متاح للجميع، ونشر التحديث للمالك فقط.</small><br><a href="safwat-etimad://sync" aria-describedby="etimad-launch-hint">فتح التطبيق</a></details><button class="gold" onclick="exportData(views.list)">↓ &nbsp; تصدير النتائج Excel</button></div></section>
 <div id="stats">جاري تحميل البيانات…</div>
 <div class="grid hero"><section><div class="flex"><h2>تطور المنافسات</h2><div class="tab"><button id="mo" onclick="mode(false)">شهري</button><button id="qu" onclick="mode(true)">ربع سنوي</button></div><select id="metric" aria-label="المؤشر"><option>قيمة الترسيات</option><option>عدد المنافسات</option><option>بفائز مؤكد</option></select></div><div class="chart"><div id="bars"></div></div><small id="note"></small></section>
-<section id="smartPanel"><h2>Smart Analysis <span class="gold">• فرص وتقنية</span></h2><small id="smartNote" class="smart-warning"></small><div class="smart-meta"><label>مجال التحليل<select id="smartScope" onchange="renderSmart()"><option value="14">تقنية + اتصالات + IoT</option><option value="2">إنترنت الأشياء الصناعي</option><option value="6">تقنية المعلومات وIoT</option><option value="8">الاتصالات</option><option value="0">كل المجالات</option></select></label><label>الموعد المتبقي<select id="smartDays" onchange="renderSmart()"><option value="7">حتى 7 أيام</option><option value="14" selected>حتى 14 يوما</option><option value="30">حتى 30 يوما</option><option value="0">أي موعد معروف</option></select></label><label>الموقع<select id="smartWest" onchange="renderSmart()"><option value="0">كل المناطق</option><option value="1">الغربية فقط</option></select></label></div><div id="smartResults" aria-live="polite"></div><h3>الطلب التاريخي في التقنية</h3><div id="smartHistory"></div><small>معايير الفرص: مجال مناسب + حالة نشطة في آخر سحبة + موعد تقديم منشور لم يمر حسب تاريخ الرياض. ترتيب بالأقرب إغلاقا. التاريخ دون الساعة ليس تأكيدا أن باب التقديم مفتوح الآن.</small></section></div>
+<section id="smartPanel"><h2>Smart Analysis <span class="gold">• الشركات والجهات</span></h2><div id="historyLens"><h3>تحليل الشركة والجهات</h3><p>اختار المجال والجهات والسنة. الشركة اختيارية: تقارن أداءها بالسوق، من غير ما تستبعد مناقصات المنافسين.</p><div class="history-fields"><label for="hxCompany">الشركة <input id="hxCompany" list="hxCompanyOptions" autocomplete="off" placeholder="كل الشركات، أو اكتب اسم شركة" oninput="suggestHistory('company')" onchange="renderHistory()"><datalist id="hxCompanyOptions"></datalist></label><label for="hxSector">المجال <select id="hxSector" onchange="renderHistory()"><option value="iot">إنترنت الأشياء (IoT)</option><option value="tracking">التتبع وإدارة الأساطيل</option><option value="rfid">RFID والتحكم بالدخول</option><option value="industrial">إنترنت الأشياء الصناعي</option><option value="cctv">كاميرات ومراقبة</option><option value="it">تقنية المعلومات</option><option value="telecom">الاتصالات</option><option value="technology">كل المجالات التقنية</option><option value="all">كل المجالات</option></select></label><label for="hxYear">سنة النشر <select id="hxYear" onchange="renderHistory()"></select></label></div><form id="hxAgencyForm" class="history-agency" onsubmit="addHistoryAgency();return false"><label for="hxAgency">الجهات <input type="search" id="hxAgency" list="hxAgencyOptions" placeholder="اكتب اسم جهة لإضافتها (اختيار متعدد)" autocomplete="off" oninput="suggestHistory('agency')"><datalist id="hxAgencyOptions"></datalist></label><button type="submit">إضافة جهة</button><button type="button" onclick="clearHistoryAgencies()">كل الجهات</button></form><div id="hxChips" aria-label="الجهات المحددة"></div><p id="hxHint" role="status" aria-live="polite"></p><div id="hxResults" aria-live="polite"></div></div><h3>فرص من آخر سحبة</h3><small id="smartNote" class="smart-warning"></small><div class="smart-meta"><label>مجال التحليل<select id="smartScope" onchange="renderSmart()"><option value="14">تقنية + اتصالات + IoT</option><option value="2">إنترنت الأشياء الصناعي</option><option value="6">تقنية المعلومات وIoT</option><option value="8">الاتصالات</option><option value="0">كل المجالات</option></select></label><label>الموعد المتبقي<select id="smartDays" onchange="renderSmart()"><option value="7">حتى 7 أيام</option><option value="14" selected>حتى 14 يوما</option><option value="30">حتى 30 يوما</option><option value="0">أي موعد معروف</option></select></label><label>الموقع<select id="smartWest" onchange="renderSmart()"><option value="0">كل المناطق</option><option value="1">الغربية فقط</option></select></label></div><div id="smartResults" aria-live="polite"></div><h3>الطلب التاريخي في التقنية</h3><div id="smartHistory"></div><small>معايير الفرص: مجال مناسب + حالة نشطة في آخر سحبة + موعد تقديم منشور لم يمر حسب تاريخ الرياض. ترتيب بالأقرب إغلاقا. التاريخ دون الساعة ليس تأكيدا أن باب التقديم مفتوح الآن.</small></section></div>
 <div class="flex tops"><h2>الشركات المشاركة</h2><div class="flex"><button onclick="offers(rows)">العروض المنشورة</button><button class="gold" onclick="directory(pool)">دليل الشركات · <span id="dirCount"></span></button></div></div><div class="grid"><section><h2>أعلى 10 شركات بعدد المنافسات الفائزة</h2><small>اختر الشركة لعرض منافساتها وقيمة كل ترسية</small><button class="txt" onclick="directory(pool,true,'rows',true)">القائمة والتصدير ←</button><div id="count"></div></section><section><h2>أعلى 10 شركات بقيمة الترسيات</h2><small>إجمالي الترسية بالريال بصرف النظر عن عدد المنافسات</small><button class="txt" onclick="directory(pool,true,'money',true)">القائمة والتصدير ←</button><div id="money"></div></section></div>
 <div class="flex tops"><div><h2 class="gold">الشركات الفائزة في منافسات التقنية</h2><small>تقنية المعلومات والاتصالات وإنترنت الأشياء الصناعي ضمن الفلاتر المختارة • التصنيف حسب نشاط المنافسة ونطاقها</small></div><button onclick="directory(techPool)">دليل المشاركين في التقنية</button></div>
 <div class="grid"><section><h2>أعلى 10 شركات تقنية بعدد مرات الفوز</h2><button class="txt" onclick="directory(techPool,true,'rows',true)">القائمة والتصدير ←</button><div id="tc"></div></section><section><h2>أعلى 10 شركات تقنية بقيمة الترسيات</h2><button class="txt" onclick="directory(techPool,true,'money',true)">القائمة والتصدير ←</button><div id="tm"></div></section></div>
@@ -264,7 +264,142 @@ function renderSmart(){
  $('smartHistory').innerHTML=top.length?'<ol>'+top.map(([label,x])=>'<li>'+esc(label)+' · '+fmt(x.length)+' منافسة بفائز مؤكد</li>').join('')+'</ol><small>حسب الفلاتر العامة وتاريخ نشر المنافسة. مقياس لتكرار الطلب الموثق، مش توصية سعرية ولا توقع فوز.</small>':'<p>لا توجد ترسيات تقنية منشورة مطابقة للفلاتر الحالية.</p>';
 }
 
-async function init(){let bin=Uint8Array.from(atob($('data').textContent),c=>c.charCodeAt(0));data=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json();dates();resetAll()
+const hx={years:new Map(),companies:[],agencies:[],selected:[],all:[],own:[],ready:false};
+function hxNorm(s){return norm(String(s??'').normalize('NFKC')).trim().replace(/\s+/g,' ')}
+function hxCats(t){
+ const s=hxNorm(t[1]),b=t[6]|0;
+ return {tracking:/تتبع|تيليمات|telematics|\bavl\b|اداره (ال)?اسطول/.test(s),
+ rfid:/rfid|تحكم (في|ب) ?(ال)?دخول|انظمه الدخول|بطاق(ه|ات) (ال)?دخول|نوسك/.test(s),
+ cctv:/كامير|cctv|مراقبه تلفزيون|داش ?كام/.test(s),
+ industrial:!!(b&2)||/انترنت الاشياء|\biiot\b|\biot\b|lorawan|لورا/.test(s),
+ it:!!(b&4),telecom:!!(b&8)};
+}
+function hxSectorMatch(t,k){
+ const q=hxCats(t);
+ if(k==='all')return true;
+ if(k==='iot')return q.industrial||q.tracking||q.rfid;
+ if(k==='technology')return Object.values(q).some(Boolean);
+ return !!q[k];
+}
+const hxTopics={tracking:'التتبع وإدارة الأساطيل',rfid:'RFID والتحكم بالدخول',industrial:'الحساسات وإنترنت الأشياء الصناعي',cctv:'الكاميرات والمراقبة',it:'تقنية المعلومات',telecom:'الاتصالات',other:'أخرى ضمن المجال'};
+function hxTopic(t,scope){
+ const z=hxCats(t);
+ if(scope!=='iot'&&hxTopics[scope]&&z[scope])return scope;
+ return Object.keys(hxTopics).find(k=>z[k])||'other'
+}
+function hxOrg(t){
+ let a=String(t[2]||'جهة غير محددة');
+ return a.split(/\s[-–—]\s/)[0].trim()||a;
+}
+function hxResolve(value,source){
+ const n=hxNorm(value);
+ if(!n)return '';
+ const exact=source.filter(x=>x.n===n);
+ if(exact.length===1)return exact[0].name;
+ if(exact.some(x=>x.name===value))return value;
+ const m=source.filter(x=>x.n.includes(n));
+ return m.length===1?m[0].name:null;
+}
+function hxIndex(names){
+ return [...names].filter(x=>typeof x==='string'&&x.trim()).map(name=>({name,n:hxNorm(name)})).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+}
+function initHistory(){
+ if(hx.ready)return;
+ const c=new Set(),a=new Set();
+ for(const t of data){
+  if(/^\d{4}-\d{2}-\d{2}$/.test(t[5])){
+   const year=t[5].slice(0,4);
+   if(!hx.years.has(year))hx.years.set(year,[]);
+   hx.years.get(year).push(t);
+  }
+  for(const z of [...t[14],...t[7]])c.add(z[0]);
+  if(t[2]){a.add(t[2]);a.add(hxOrg(t))}
+ }
+ hx.companies=hxIndex(c);hx.agencies=hxIndex(a);
+ const years=[...hx.years.keys()].sort().reverse();
+ const include=[...new Set([...years,...(years[0]?[String(+years[0]-1)]:[])])].sort().reverse();
+ $('hxYear').replaceChildren(...include.map(y=>new Option(y,y)));
+ if(years.length)$('hxYear').value=years[0];
+ hx.ready=true;suggestHistory('company');suggestHistory('agency');renderHistory();
+}
+function suggestHistory(kind){
+ const co=kind==='company',id=co?'hxCompany':'hxAgency',s=co?hx.companies:hx.agencies,q=hxNorm($(id).value);
+ $(id+'Options').replaceChildren(...s.filter(x=>!q||x.n.includes(q)).slice(0,45).map(x=>new Option(x.name,x.name)));
+}
+function addHistoryAgency(){
+ const box=$('hxAgency'),match=hxResolve(box.value,hx.agencies);
+ if(!match){$('hxHint').textContent='اختار جهة محددة من الاقتراحات. الأسماء المشتركة ممكن تكون أكتر من جهة.';return}
+ if(!hx.selected.includes(match))hx.selected.push(match);
+ box.value='';suggestHistory('agency');renderHistory();
+}
+function clearHistoryAgencies(){hx.selected=[];$('hxAgency').value='';renderHistory()}
+function removeHistoryAgency(i){hx.selected.splice(i,1);renderHistory()}
+function hxMatches(t,scope,agencies){
+ return hxSectorMatch(t,scope)&&(!agencies.length||agencies.some(x=>t[2]===x||hxOrg(t)===x));
+}
+function hxOutcome(t,company){
+ if(!company)return {submitted:false,won:false};
+ const n=hxNorm(company),won=t[7].some(x=>hxNorm(x[0])===n);
+ return {won,submitted:won||t[14].some(x=>hxNorm(x[0])===n)};
+}
+function hxCoverage(r){
+ if(!r.length)return null;
+ let lo='9999-99-99',hi='';
+ for(const t of r){if(t[5]<lo)lo=t[5];if(t[5]>hi)hi=t[5]}
+ return {lo:lo.slice(5),hi:hi.slice(5)}
+}
+function hxYearComparison(allA,allB,scope,agencies){
+ const a=hxCoverage(allA),b=hxCoverage(allB);
+ if(!a||!b)return null;
+ const from=a.lo>b.lo?a.lo:b.lo,to=a.hi<b.hi?a.hi:b.hi;
+ if(from>to)return null;
+ const inWindow=t=>t[5].slice(5)>=from&&t[5].slice(5)<=to&&hxMatches(t,scope,agencies);
+ return {from,to,current:allA.filter(inWindow).length,prior:allB.filter(inWindow).length};
+}
+function hxRank(r,scope,company){
+ const map=new Map();
+ for(const t of r){
+  const k=hxTopic(t,scope),z=map.get(k)||{k,total:0,awarded:0,bids:0,wins:0};
+  const x=hxOutcome(t,company);
+  z.total++;if(t[7].length)z.awarded++;if(x.submitted)z.bids++;if(x.won)z.wins++;
+  map.set(k,z)
+ }
+ return [...map.values()].sort((a,b)=>Number(b.wins>0)-Number(a.wins>0)||Number(b.bids>0)-Number(a.bids>0)||b.awarded-a.awarded||b.total-a.total);
+}
+function hxSeason(r){
+ const n=Array(12).fill(0);
+ for(const t of r){const m=+t[5].slice(5,7)-1;if(m>=0&&m<12)n[m]++}
+ return n.map((count,m)=>({count,m})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.m-b.m);
+}
+function hxList(owned){const source=owned?hx.own:hx.all;push(listing(owned?'مشاركات الشركة المنشورة':'مناقصات الأرشيف المطابقة',source.map(t=>({t,a:t[7]}))))}
+function renderHistory(){
+ if(!hx.ready)return;
+ const yr=$('hxYear').value,scope=$('hxSector').value,input=$('hxCompany').value;
+ const company=hxResolve(input,hx.companies);
+ const oldYear=String(+yr-1);
+ const raw=hx.years.get(yr)||[],prior=hx.years.get(oldYear)||[];
+ const selected=hx.selected;
+ $('hxHint').textContent=input&&company===null?'اختار اسم الشركة بالكامل من الاقتراحات. التحليل الظاهر حاليا على السوق كله.':'';
+ $('hxChips').innerHTML=selected.length?selected.map((x,i)=>'<button type="button" onclick="removeHistoryAgency('+i+')" aria-label="إزالة '+esc(x)+'">'+esc(x)+' ×</button>').join(''):'<small>كل الجهات</small>';
+ let list=raw.filter(t=>hxMatches(t,scope,selected)).sort((a,b)=>b[5].localeCompare(a[5]));
+ hx.all=list;hx.own=company?list.filter(t=>hxOutcome(t,company).submitted):[];
+ if(!raw.length){$('hxResults').innerHTML='<p>بيانات '+esc(yr)+' مش موجودة في السجل المنشور؛ لا يمكن حساب مقارنة أو موسم للسنة دي.</p>';return}
+ const won=company?hx.own.filter(t=>hxOutcome(t,company).won).length:0;
+ const trend=hxSeason(list),topics=hxRank(list,scope,company),c=hxYearComparison(raw,prior,scope,selected),priorTopics=prior.length&&c?hxRank(prior.filter(t=>t[5].slice(5)>=c.from&&t[5].slice(5)<=c.to&&hxMatches(t,scope,selected)),scope,''):[];
+ const agencyStats=new Map();
+ for(const t of list){let z=agencyStats.get(hxOrg(t));if(!z){z=[];agencyStats.set(hxOrg(t),z)}z.push(t)}
+ const byAgency=[...agencyStats].sort((a,b)=>b[1].length-a[1].length).slice(0,5);
+ const showName=company?esc(company):'السوق في النطاق المختار';
+ const main='<div class="hx-stats"><strong>'+showName+'</strong> · '+fmt(list.length)+' منافسة في الأرشيف، '+fmt(list.filter(t=>t[7].length).length)+' بفائز منشور'+(company?' · '+fmt(hx.own.length)+' مشاركة منشورة للشركة، '+fmt(won)+' فوز':'')+'</div>';
+ const buttons='<div class="hx-rows"><button type="button" onclick="hxList(false)" '+(!list.length?'disabled':'')+'>عرض كل المناقصات المطابقة</button>'+(company?'<button type="button" onclick="hxList(true)" '+(!hx.own.length?'disabled':'')+'>عرض مشاركات الشركة</button>':'')+'</div>';
+ const target='<h4>أين تركز؟</h4>'+(topics.length?'<ul>'+topics.slice(0,4).map(x=>'<li>'+hxTopics[x.k]+' · '+fmt(x.total)+' منافسة، '+fmt(x.awarded)+' بفائز منشور'+(company?' · '+fmt(x.bids)+' مشاركة للشركة، '+fmt(x.wins)+' فوز':'')+'</li>').join('')+'</ul><small>الأولوية لسجل فوز الشركة، ثم مشاركتها، ثم حجم الطلب المؤكد. التأهل الفني ومتطلبات كل منافسة لازم تتراجع في اعتماد.</small>':'<p>مفيش تطابق في المجال والجهات المختارة.</p>');
+ const timing='<h4>مواسم النشر · نافذة متابعة تقديرية</h4>'+(list.length>=4?'<p>'+trend.slice(0,3).map(x=>months[x.m]+' ('+fmt(x.count)+')').join('، ')+' كانت الأعلى في '+esc(yr)+'. يبدأ الرصد قبلها بشهر، مش موعد طرح مؤكد.</p><small>تقدير أولي من سنة العرض، حسب تاريخ النشر وليس تاريخ الترسية؛ آخر شهر في السجل ممكن يكون غير مكتمل.</small>':'<p>العينة أقل من 4 منافسات؛ مش كفاية لتقدير موسم.</p>');
+ const compare='<h4>مقارنة '+esc(yr)+' مع '+esc(oldYear)+'</h4>'+(c?'<p>'+fmt(c.current)+' مقابل '+fmt(c.prior)+' منافسة في نفس نافذة النشر ('+c.from+' إلى '+c.to+'). '+(priorTopics.length?'أكبر نوع في السنة السابقة في نفس النافذة: '+hxTopics[priorTopics[0].k]+'.':'')+'</p>':'<p>المقارنة غير متاحة: مفيش تغطية منشورة قابلة للمقارنة لسنة '+esc(oldYear)+' في السجل الحالي.</p>');
+ const agencies=byAgency.length?'<details '+(selected.length?'open':'')+'><summary>توقيت وأنواع المناقصات حسب الجهة</summary><ul>'+byAgency.map(([n,r])=>{const peak=hxSeason(r)[0],top=hxRank(r,scope,'')[0],pc=hxYearComparison(raw,prior,scope,[n]);return '<li><b>'+esc(n)+'</b> · '+fmt(r.length)+' منافسة · '+hxTopics[top.k]+(r.length>=4&&peak?' · أعلى شهر نشر: '+months[peak.m]+' ('+fmt(peak.count)+')':' · العينة لا تكفي لتقدير شهر')+(pc?' · نفس نافذة النشر: '+fmt(pc.current)+' مقابل '+fmt(pc.prior):'')+'</li>'}).join('')+'</ul><small>أعلى خمس جهات حسب عدد المناقصات المطابقة؛ زر العرض يفتح القائمة الكاملة.</small></details>':'';
+ $('hxResults').innerHTML=main+buttons+target+timing+compare+agencies;
+}
+
+async function init(){let bin=Uint8Array.from(atob($('data').textContent),c=>c.charCodeAt(0));data=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json();dates();resetAll();initHistory()
  const q=new URLSearchParams(location.search)
  if(q.get('scope')==='it'&&q.get('west')==='1'){$('scope').value='4';$('west').checked=true;render();if(q.get('view')==='winners')stat(3)}
 }
