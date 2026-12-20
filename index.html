@@ -14,7 +14,7 @@ article,[role=button],#cash{cursor:pointer}article:hover,.af .row[role]:hover{ba
 <nav><select id="year" style="width:auto;margin:0" aria-label="السنة"></select><label><input id="west" type=checkbox>المنطقة الغربية فقط</label><label><input id="won" type=checkbox>بفائز مؤكد فقط</label><button type=button onclick="resetAll()">↻ &nbsp; إعادة ضبط</button></nav></form><div class="flex" style="border-top:1px solid #ffffff20;margin-top:12px;padding-top:12px"><details id="etimad-desktop-help"><summary style="cursor:pointer;color:#e9dafa">فتح برنامج اعتماد على Windows</summary><small id="etimad-launch-hint">لو برنامج Windows مش مثبت أو المتصفح منع فتحه، مش هيفتح. عرض الداشبورد متاح للجميع، ونشر التحديث للمالك فقط.</small><br><a href="safwat-etimad://sync" aria-describedby="etimad-launch-hint">فتح التطبيق</a></details><button class="gold" onclick="exportData(views.list)">↓ &nbsp; تصدير النتائج Excel</button></div></section>
 <div id="stats">جاري تحميل البيانات…</div>
 <div class="grid hero"><section><div class="flex"><h2>تطور المنافسات</h2><div class="tab"><button id="mo" onclick="mode(false)">شهري</button><button id="qu" onclick="mode(true)">ربع سنوي</button></div><select id="metric" aria-label="المؤشر"><option>قيمة الترسيات</option><option>عدد المنافسات</option><option>بفائز مؤكد</option></select></div><div class="chart"><div id="bars"></div></div><small id="note"></small></section>
-<section id="smartPanel"><h2>Smart Analysis <span class="gold">• الشركات والجهات</span></h2><div id="historyLens"><h3>تحليل الشركة والجهات</h3><p>اختار المجال والجهات والسنة. الشركة اختيارية: تقارن أداءها بالسوق، من غير ما تستبعد مناقصات المنافسين.</p><div class="history-fields"><label for="hxCompany">الشركة <input id="hxCompany" list="hxCompanyOptions" autocomplete="off" placeholder="كل الشركات، أو اكتب اسم شركة" oninput="suggestHistory('company')" onchange="renderHistory()"><datalist id="hxCompanyOptions"></datalist></label><label for="hxSector">المجال <select id="hxSector" onchange="renderHistory()"><option value="iot">إنترنت الأشياء (IoT)</option><option value="tracking">التتبع وإدارة الأساطيل</option><option value="rfid">RFID والتحكم بالدخول</option><option value="industrial">إنترنت الأشياء الصناعي</option><option value="cctv">كاميرات ومراقبة</option><option value="it">تقنية المعلومات</option><option value="telecom">الاتصالات</option><option value="technology">كل المجالات التقنية</option><option value="all">كل المجالات</option></select></label><label for="hxYear">سنة النشر <select id="hxYear" onchange="renderHistory()"></select></label></div><form id="hxAgencyForm" class="history-agency" onsubmit="addHistoryAgency();return false"><label for="hxAgency">الجهات <input type="search" id="hxAgency" list="hxAgencyOptions" placeholder="اكتب اسم جهة لإضافتها (اختيار متعدد)" autocomplete="off" oninput="suggestHistory('agency')"><datalist id="hxAgencyOptions"></datalist></label><button type="submit">إضافة جهة</button><button type="button" onclick="clearHistoryAgencies()">كل الجهات</button></form><div id="hxChips" aria-label="الجهات المحددة"></div><p id="hxHint" role="status" aria-live="polite"></p><div id="hxResults" aria-live="polite"></div></div><h3>فرص من آخر سحبة</h3><small id="smartNote" class="smart-warning"></small><div class="smart-meta"><label>مجال التحليل<select id="smartScope" onchange="renderSmart()"><option value="14">تقنية + اتصالات + IoT</option><option value="2">إنترنت الأشياء الصناعي</option><option value="6">تقنية المعلومات وIoT</option><option value="8">الاتصالات</option><option value="0">كل المجالات</option></select></label><label>الموعد المتبقي<select id="smartDays" onchange="renderSmart()"><option value="7">حتى 7 أيام</option><option value="14" selected>حتى 14 يوما</option><option value="30">حتى 30 يوما</option><option value="0">أي موعد معروف</option></select></label><label>الموقع<select id="smartWest" onchange="renderSmart()"><option value="0">كل المناطق</option><option value="1">الغربية فقط</option></select></label></div><div id="smartResults" aria-live="polite"></div><h3>الطلب التاريخي في التقنية</h3><div id="smartHistory"></div><small>معايير الفرص: مجال مناسب + حالة نشطة في آخر سحبة + موعد تقديم منشور لم يمر حسب تاريخ الرياض. ترتيب بالأقرب إغلاقا. التاريخ دون الساعة ليس تأكيدا أن باب التقديم مفتوح الآن.</small></section></div>
+<section id="smartPanel"><h2>Smart Analysis <span class="gold">• الشركات والجهات</span></h2><div id="historyLens"><h3>تحليل الشركة والجهات</h3><p>اختار المجال والجهات والسنة. الشركة اختيارية: تقارن أداءها بالسوق، من غير ما تستبعد مناقصات المنافسين.</p><div class="history-fields"><label for="hxCompany">الشركة <input id="hxCompany" list="hxCompanyOptions" autocomplete="off" placeholder="كل الشركات، أو اكتب اسم شركة" oninput="suggestHistory('company')" onchange="renderHistory()"><datalist id="hxCompanyOptions"></datalist></label><label for="hxSector">المجال <select id="hxSector" onchange="renderHistory()"><option value="iot">إنترنت الأشياء (IoT)</option><option value="tracking">التتبع وإدارة الأساطيل</option><option value="rfid">RFID والتحكم بالدخول</option><option value="industrial">إنترنت الأشياء الصناعي</option><option value="cctv">كاميرات ومراقبة</option><option value="it">تقنية المعلومات</option><option value="telecom">الاتصالات</option><option value="technology">كل المجالات التقنية</option><option value="all">كل المجالات</option></select></label><label for="hxYear">سنة مرجع النشر <select id="hxYear" onchange="renderHistory()"></select></label><label for="hxQuarter">ربع النشر <select id="hxQuarter" onchange="renderHistory()"><option value="">السنة كلها</option><option value="1">الربع الأول (يناير – مارس)</option><option value="2">الربع الثاني (أبريل – يونيو)</option><option value="3">الربع الثالث (يوليو – سبتمبر)</option><option value="4">الربع الرابع (أكتوبر – ديسمبر)</option></select></label></div><form id="hxAgencyForm" class="history-agency" onsubmit="addHistoryAgency();return false"><label for="hxAgency">الجهات <input type="search" id="hxAgency" list="hxAgencyOptions" placeholder="اكتب اسم جهة لإضافتها (اختيار متعدد)" autocomplete="off" oninput="suggestHistory('agency')"><datalist id="hxAgencyOptions"></datalist></label><button type="submit">إضافة جهة</button><button type="button" onclick="clearHistoryAgencies()">كل الجهات</button></form><div id="hxChips" aria-label="الجهات المحددة"></div><p id="hxHint" role="status" aria-live="polite"></p><div id="hxResults" aria-live="polite"></div></div><h3>فرص من آخر سحبة</h3><small id="smartNote" class="smart-warning"></small><div class="smart-meta"><label>مجال التحليل<select id="smartScope" onchange="renderSmart()"><option value="14">تقنية + اتصالات + IoT</option><option value="2">إنترنت الأشياء الصناعي</option><option value="6">تقنية المعلومات وIoT</option><option value="8">الاتصالات</option><option value="0">كل المجالات</option></select></label><label>الموعد المتبقي<select id="smartDays" onchange="renderSmart()"><option value="7">حتى 7 أيام</option><option value="14" selected>حتى 14 يوما</option><option value="30">حتى 30 يوما</option><option value="0">أي موعد معروف</option></select></label><label>الموقع<select id="smartWest" onchange="renderSmart()"><option value="0">كل المناطق</option><option value="1">الغربية فقط</option></select></label></div><div id="smartResults" aria-live="polite"></div><h3>الطلب التاريخي في التقنية</h3><div id="smartHistory"></div><small>معايير الفرص: مجال مناسب + حالة نشطة في آخر سحبة + موعد تقديم منشور لم يمر حسب تاريخ الرياض. ترتيب بالأقرب إغلاقا. التاريخ دون الساعة ليس تأكيدا أن باب التقديم مفتوح الآن.</small></section></div>
 <div class="flex tops"><h2>الشركات المشاركة</h2><div class="flex"><button onclick="offers(rows)">العروض المنشورة</button><button class="gold" onclick="directory(pool)">دليل الشركات · <span id="dirCount"></span></button></div></div><div class="grid"><section><h2>أعلى 10 شركات بعدد المنافسات الفائزة</h2><small>اختر الشركة لعرض منافساتها وقيمة كل ترسية</small><button class="txt" onclick="directory(pool,true,'rows',true)">القائمة والتصدير ←</button><div id="count"></div></section><section><h2>أعلى 10 شركات بقيمة الترسيات</h2><small>إجمالي الترسية بالريال بصرف النظر عن عدد المنافسات</small><button class="txt" onclick="directory(pool,true,'money',true)">القائمة والتصدير ←</button><div id="money"></div></section></div>
 <div class="flex tops"><div><h2 class="gold">الشركات الفائزة في منافسات التقنية</h2><small>تقنية المعلومات والاتصالات وإنترنت الأشياء الصناعي ضمن الفلاتر المختارة • التصنيف حسب نشاط المنافسة ونطاقها</small></div><button onclick="directory(techPool)">دليل المشاركين في التقنية</button></div>
 <div class="grid"><section><h2>أعلى 10 شركات تقنية بعدد مرات الفوز</h2><button class="txt" onclick="directory(techPool,true,'rows',true)">القائمة والتصدير ←</button><div id="tc"></div></section><section><h2>أعلى 10 شركات تقنية بقيمة الترسيات</h2><button class="txt" onclick="directory(techPool,true,'money',true)">القائمة والتصدير ←</button><div id="tm"></div></section></div>
@@ -348,12 +348,12 @@ function hxCoverage(r){
  for(const t of r){if(t[5]<lo)lo=t[5];if(t[5]>hi)hi=t[5]}
  return {lo:lo.slice(5),hi:hi.slice(5)}
 }
-function hxYearComparison(allA,allB,scope,agencies){
+function hxYearComparison(allA,allB,scope,agencies,q){
  const a=hxCoverage(allA),b=hxCoverage(allB);
  if(!a||!b)return null;
  const from=a.lo>b.lo?a.lo:b.lo,to=a.hi<b.hi?a.hi:b.hi;
  if(from>to)return null;
- const inWindow=t=>t[5].slice(5)>=from&&t[5].slice(5)<=to&&hxMatches(t,scope,agencies);
+ const inWindow=t=>t[5].slice(5)>=from&&t[5].slice(5)<=to&&hxMatches(t,scope,agencies)&&hxQuarterMatch(t,q);
  return {from,to,current:allA.filter(inWindow).length,prior:allB.filter(inWindow).length};
 }
 function hxRank(r,scope,company){
@@ -372,31 +372,73 @@ function hxSeason(r){
  return n.map((count,m)=>({count,m})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.m-b.m);
 }
 function hxList(owned){const source=owned?hx.own:hx.all;push(listing(owned?'مشاركات الشركة المنشورة':'مناقصات الأرشيف المطابقة',source.map(t=>({t,a:t[7]}))))}
+
+function hxQuarterMatch(t,q){
+ if(!q)return true;
+ const m=+t[5].slice(5,7);
+ return m>=1&&m<=12&&Math.ceil(m/3)===+q;
+}
+function hxAwardStats(tenders){
+ const values=[];
+ let confirmed=0;
+ for(const t of tenders){
+  if(!t[7].length)continue;
+  confirmed++;
+  if(t[7].some(x=>!Number.isSafeInteger(x[1])||x[1]<=0))continue;
+  const sum=t[7].reduce((z,x)=>z+x[1],0);
+  if(Number.isSafeInteger(sum))values.push(sum);
+ }
+ values.sort((a,b)=>a-b);
+ const n=values.length,i=Math.floor(n/2);
+ return {confirmed,n,avg:n?Math.round(values.reduce((z,x)=>z+x/n,0)):null,median:n?Math.round(n%2?values[i]:(values[i-1]+values[i])/2):null,min:values[0],max:values.at(-1)};
+}
+function hxPriceText(a){
+ return a.n?money(a.avg)+' ر.س':'غير متاح'
+}
+function hxAwardPopup(){
+ const r=hx.all.filter(t=>t[7].length),a=hxAwardStats(r);
+ const v=listing('الفائزون وقيم الترسيات المنشورة',r.map(t=>({t,a:t[7]})));
+ v.note='المبلغ المعروض لكل فائز كما سجل في اعتماد. المتوسط والوسيط لكل منافسة، بعد جمع حصص الفائزين المنشورة فيها. '+fmt(a.n)+' منافسة بقيمة قابلة للحساب من '+fmt(a.confirmed)+' بفائز منشور. التقسيم حسب تاريخ نشر المنافسة.';
+ v.cards=[['بفائز منشور',fmt(a.confirmed)],['داخل المتوسط',fmt(a.n)],['المتوسط',hxPriceText(a)],['الوسيط',a.n?money(a.median)+' ر.س':'غير متاح'],['أقل وأعلى قيمة',a.n?money(a.min)+' – '+money(a.max):'غير متاح']];
+ push(v);
+}
+function hxPlan(lastYear,trend,n){
+ if(n<4||!trend.length)return '<p>العينة أقل من 4 منافسات في النطاق ده، فمفيش تقدير توقيت يعتمد عليه.</p>';
+ const next=Number(lastYear)+1;
+ const yy=+ryDay().slice(0,4),suggested=Math.max(next,yy);
+ const selected=trend.slice(0,3).map(x=>{
+  const before=(x.m+11)%12,by=x.m===0?suggested-1:suggested;
+  return '<li>'+months[x.m]+' '+suggested+' · '+fmt(x.count)+' نشر في '+esc(lastYear)+' · ابدأ التجهيز من '+months[before]+' '+by+'</li>';
+ });
+ return '<ul>'+selected.join('')+'</ul><small>تقدير أولي مبني على النشر المرصود في '+esc(lastYear)+' فقط، لا موعد مؤكد ولا حجم متوقع. راجع اعتماد قبل أي قرار؛ آخر شهر في السجل مش بالضرورة كامل.</small>';
+}
+
 function renderHistory(){
  if(!hx.ready)return;
- const yr=$('hxYear').value,scope=$('hxSector').value,input=$('hxCompany').value;
+ const yr=$('hxYear').value,scope=$('hxSector').value,input=$('hxCompany').value,quarterPick=$('hxQuarter').value;
  const company=hxResolve(input,hx.companies);
  const oldYear=String(+yr-1);
  const raw=hx.years.get(yr)||[],prior=hx.years.get(oldYear)||[];
  const selected=hx.selected;
  $('hxHint').textContent=input&&company===null?'اختار اسم الشركة بالكامل من الاقتراحات. التحليل الظاهر حاليا على السوق كله.':'';
  $('hxChips').innerHTML=selected.length?selected.map((x,i)=>'<button type="button" onclick="removeHistoryAgency('+i+')" aria-label="إزالة '+esc(x)+'">'+esc(x)+' ×</button>').join(''):'<small>كل الجهات</small>';
- let list=raw.filter(t=>hxMatches(t,scope,selected)).sort((a,b)=>b[5].localeCompare(a[5]));
+ let list=raw.filter(t=>hxMatches(t,scope,selected)&&hxQuarterMatch(t,quarterPick)).sort((a,b)=>b[5].localeCompare(a[5]));
  hx.all=list;hx.own=company?list.filter(t=>hxOutcome(t,company).submitted):[];
  if(!raw.length){$('hxResults').innerHTML='<p>بيانات '+esc(yr)+' مش موجودة في السجل المنشور؛ لا يمكن حساب مقارنة أو موسم للسنة دي.</p>';return}
  const won=company?hx.own.filter(t=>hxOutcome(t,company).won).length:0;
- const trend=hxSeason(list),topics=hxRank(list,scope,company),c=hxYearComparison(raw,prior,scope,selected),priorTopics=prior.length&&c?hxRank(prior.filter(t=>t[5].slice(5)>=c.from&&t[5].slice(5)<=c.to&&hxMatches(t,scope,selected)),scope,''):[];
+ const trend=hxSeason(list),topics=hxRank(list,scope,company),c=hxYearComparison(raw,prior,scope,selected,quarterPick),priorTopics=prior.length&&c?hxRank(prior.filter(t=>t[5].slice(5)>=c.from&&t[5].slice(5)<=c.to&&hxMatches(t,scope,selected)&&hxQuarterMatch(t,quarterPick)),scope,''):[];
  const agencyStats=new Map();
  for(const t of list){let z=agencyStats.get(hxOrg(t));if(!z){z=[];agencyStats.set(hxOrg(t),z)}z.push(t)}
  const byAgency=[...agencyStats].sort((a,b)=>b[1].length-a[1].length).slice(0,5);
- const showName=company?esc(company):'السوق في النطاق المختار';
+ const showName=company?esc(company):'السوق في النطاق المختار', price=hxAwardStats(list);
  const main='<div class="hx-stats"><strong>'+showName+'</strong> · '+fmt(list.length)+' منافسة في الأرشيف، '+fmt(list.filter(t=>t[7].length).length)+' بفائز منشور'+(company?' · '+fmt(hx.own.length)+' مشاركة منشورة للشركة، '+fmt(won)+' فوز':'')+'</div>';
- const buttons='<div class="hx-rows"><button type="button" onclick="hxList(false)" '+(!list.length?'disabled':'')+'>عرض كل المناقصات المطابقة</button>'+(company?'<button type="button" onclick="hxList(true)" '+(!hx.own.length?'disabled':'')+'>عرض مشاركات الشركة</button>':'')+'</div>';
+ const prices='<h4>القيم المنشورة في النطاق</h4><p>متوسط المنافسة: <b>'+hxPriceText(price)+'</b> · الوسيط: <b>'+(price.n?money(price.median)+' ر.س':'غير متاح')+'</b> · عدد المنافسات الداخلة في الحساب: '+fmt(price.n)+' من '+fmt(price.confirmed)+' بفائز منشور.</p><small>مجموع الحصص المنشورة لكل منافسة؛ القيم الناقصة أو الصفرية مستبعدة من المتوسط. ليس تقدير تكلفة أو سعر للمنافسة القادمة.</small>';
+ const buttons='<div class="hx-rows"><button type="button" onclick="hxAwardPopup()" '+(!price.confirmed?'disabled':'')+'>الفائزون والقيم المنشورة</button><button type="button" onclick="hxList(false)" '+(!list.length?'disabled':'')+'>عرض كل المناقصات المطابقة</button>'+(company?'<button type="button" onclick="hxList(true)" '+(!hx.own.length?'disabled':'')+'>عرض مشاركات الشركة</button>':'')+'</div>';
  const target='<h4>أين تركز؟</h4>'+(topics.length?'<ul>'+topics.slice(0,4).map(x=>'<li>'+hxTopics[x.k]+' · '+fmt(x.total)+' منافسة، '+fmt(x.awarded)+' بفائز منشور'+(company?' · '+fmt(x.bids)+' مشاركة للشركة، '+fmt(x.wins)+' فوز':'')+'</li>').join('')+'</ul><small>الأولوية لسجل فوز الشركة، ثم مشاركتها، ثم حجم الطلب المؤكد. التأهل الفني ومتطلبات كل منافسة لازم تتراجع في اعتماد.</small>':'<p>مفيش تطابق في المجال والجهات المختارة.</p>');
- const timing='<h4>مواسم النشر · نافذة متابعة تقديرية</h4>'+(list.length>=4?'<p>'+trend.slice(0,3).map(x=>months[x.m]+' ('+fmt(x.count)+')').join('، ')+' كانت الأعلى في '+esc(yr)+'. يبدأ الرصد قبلها بشهر، مش موعد طرح مؤكد.</p><small>تقدير أولي من سنة العرض، حسب تاريخ النشر وليس تاريخ الترسية؛ آخر شهر في السجل ممكن يكون غير مكتمل.</small>':'<p>العينة أقل من 4 منافسات؛ مش كفاية لتقدير موسم.</p>');
+ const timing='<h4>خطة الرصد والتجهيز · تقدير من تاريخ النشر</h4>'+hxPlan(yr,trend,list.length);
  const compare='<h4>مقارنة '+esc(yr)+' مع '+esc(oldYear)+'</h4>'+(c?'<p>'+fmt(c.current)+' مقابل '+fmt(c.prior)+' منافسة في نفس نافذة النشر ('+c.from+' إلى '+c.to+'). '+(priorTopics.length?'أكبر نوع في السنة السابقة في نفس النافذة: '+hxTopics[priorTopics[0].k]+'.':'')+'</p>':'<p>المقارنة غير متاحة: مفيش تغطية منشورة قابلة للمقارنة لسنة '+esc(oldYear)+' في السجل الحالي.</p>');
- const agencies=byAgency.length?'<details '+(selected.length?'open':'')+'><summary>توقيت وأنواع المناقصات حسب الجهة</summary><ul>'+byAgency.map(([n,r])=>{const peak=hxSeason(r)[0],top=hxRank(r,scope,'')[0],pc=hxYearComparison(raw,prior,scope,[n]);return '<li><b>'+esc(n)+'</b> · '+fmt(r.length)+' منافسة · '+hxTopics[top.k]+(r.length>=4&&peak?' · أعلى شهر نشر: '+months[peak.m]+' ('+fmt(peak.count)+')':' · العينة لا تكفي لتقدير شهر')+(pc?' · نفس نافذة النشر: '+fmt(pc.current)+' مقابل '+fmt(pc.prior):'')+'</li>'}).join('')+'</ul><small>أعلى خمس جهات حسب عدد المناقصات المطابقة؛ زر العرض يفتح القائمة الكاملة.</small></details>':'';
- $('hxResults').innerHTML=main+buttons+target+timing+compare+agencies;
+ const agencies=byAgency.length?'<details '+(selected.length?'open':'')+'><summary>توقيت وأنواع المناقصات حسب الجهة</summary><ul>'+byAgency.map(([n,r])=>{const peak=hxSeason(r)[0],top=hxRank(r,scope,'')[0],pc=hxYearComparison(raw,prior,scope,[n],quarterPick);return '<li><b>'+esc(n)+'</b> · '+fmt(r.length)+' منافسة · '+hxTopics[top.k]+(r.length>=4&&peak?' · أعلى شهر نشر: '+months[peak.m]+' ('+fmt(peak.count)+')':' · العينة لا تكفي لتقدير شهر')+(pc?' · نفس نافذة النشر: '+fmt(pc.current)+' مقابل '+fmt(pc.prior):'')+'</li>'}).join('')+'</ul><small>أعلى خمس جهات حسب عدد المناقصات المطابقة؛ زر العرض يفتح القائمة الكاملة.</small></details>':'';
+ $('hxResults').innerHTML=main+buttons+prices+target+timing+compare+agencies;
 }
 
 async function init(){let bin=Uint8Array.from(atob($('data').textContent),c=>c.charCodeAt(0));data=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json();dates();resetAll();initHistory()
