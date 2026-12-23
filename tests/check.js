@@ -19,4 +19,11 @@ ok('classification: traps stay out',()=>{for(const [t,a] of [['CAMERA HEAD FOR U
 ok('stage: passed deadline is never open',()=>assert(R.every(r=>r.stage!=='open'||r.due>=today)));
 ok('assistant refuses words it does not know',()=>{const names={agencies:[],companies:[]};assert(C.understand('سعر كاميرات زرقاء بالليزر',names).unknown.length>0);assert.equal(C.understand('متوسط سعر الكاميرات في جدة',names).unknown.length,0)});
 ok('calculator',()=>{const x=C.priceOf(100000,5,15,50);assert.equal(Math.round(x.price/100),123529);assert.equal(Math.round(x.vat/100),142059);assert.equal(Math.round(x.be/100),105000);assert.equal((x.unit/100).toFixed(2),'2470.59');for(const a of [[100000,5,100],[-1,5,15],[NaN,0,0]])assert(!C.priceOf(...a,null))});
+ok('home indicators equal a direct count of the register',()=>{
+ const won=raw.filter(r=>r[7].length),S=JSON.parse(html.match(/id="summary">([\s\S]*?)<\/script>/)[1]);if(S.stamp!==stamp[1])return; // الناشر حدّث البيانات: الصفحة بتحسب بنفسها
+ assert.equal(S.sum.n,raw.length);assert.equal(S.sum.won,won.length);assert.equal(S.sum.bids,raw.reduce((n,r)=>n+r[8],0));
+ assert.equal(S.sum.value,won.reduce((n,r)=>n+r[7].reduce((a,w)=>a+(w[1]>0?w[1]:0),0),0));assert.equal(S.sum.winners,new Set(won.flatMap(r=>r[7].map(w=>w[0]))).size);
+ assert.equal(S.sum.months.reduce((n,m)=>n+m[1],0),raw.length)});
+ok('IT and telecom fields keep the original definition (Etimad activity)',()=>{const n=f=>R.filter(r=>r.fields.includes(f)).length;assert.equal(n('it'),raw.filter(r=>r[6]&4).length);assert.equal(n('telecom'),raw.filter(r=>r[6]&8).length)});
+ok('authority groups cover every tender once',()=>assert.equal([...C.agenciesOf(R).values()].reduce((n,a)=>n+a.rows.length,0),raw.length));
 ok('no internal company flag in the public data',()=>assert(raw.every(r=>!r[9]&&!(r[6]&1))));
