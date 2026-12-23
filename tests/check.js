@@ -1,0 +1,22 @@
+// node tests/check.js  — يفحص index.html قبل النشر: البيانات والبحث والتصنيف والمساعد والحاسبة
+const fs=require('fs'),path=require('path'),zlib=require('zlib'),assert=require('assert');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const ok=(name,fn)=>{try{fn();console.log('ok  ',name)}catch(e){process.exitCode=1;console.log('FAIL',name,'\n    ',e.message)}};
+const block=html.match(/<script id="data" type="application\/octet-stream">([\s\S]*?)<\/script>/),stamp=html.match(/id="etimad-published-sync"[^>]*data-stamp="([^"]+)"/);
+ok('data block and sync stamp are present',()=>{assert(block);assert(stamp);assert(!Number.isNaN(Date.parse(stamp[1])))});
+const raw=JSON.parse(zlib.gunzipSync(Buffer.from(block[1],'base64')));
+ok('rows have the expected shape',()=>{assert(raw.length>=26237,'rows: '+raw.length);assert(raw.every(r=>r.length===15&&r[0]&&r[1]&&Array.isArray(r[7])&&Array.isArray(r[14])));assert.equal(new Set(raw.map(r=>r[0])).size,raw.length)});
+const js=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
+ok('scripts parse',()=>new Function(js));
+const from=js.indexOf('function priceOf'),price=js.slice(from,js.indexOf('\n}',from)+2);
+const core=js.slice(0,js.indexOf("/* ---------- الواجهة ---------- */"));
+const C=new Function(core+'\n'+price+'\nreturn {prepare,classifySlice,search,stats,understand,answerRows,companiesOf,agenciesOf,norm,priceOf}')();
+const today='2026-12-23',R=C.prepare(raw,today);C.classifySlice(R,0,R.length);
+const fields=t=>{const row=raw[0].slice();row[1]=t[0];row[4]=t[1]||'تجارة';const r=C.prepare([row],today);C.classifySlice(r,0,1);return r[0].fields};
+ok('search: word order, Arabic digits, no result',()=>{const n=q=>C.search(R,q).length;assert(n('كاميرات جدة')>0);assert.equal(n('كاميرات جدة'),n('جدة كاميرات'));assert.equal(n('٢٦٠٥٣٩٠٠٧٤٤٥'),1);assert.equal(n('zzzzqq'),0)});
+ok('classification: right field',()=>{for(const [t,f] of [['توريد وتركيب كاميرات مراقبة أمنية','cameras'],['نظام تتبع المركبات','tracking'],['أجهزة بصمة للحضور والانصراف','access'],['توريد خوادم','servers'],['تجديد رخص دعم خوادم لينوكس','servers'],['خدمات الأمن السيبراني','cyber']])assert(fields([t]).includes(f),t+' -> '+fields([t]))});
+ok('classification: traps stay out',()=>{for(const [t,a] of [['CAMERA HEAD FOR UROLOGY TOWER (OLYMPUS)','الأنشطة الطبية'],['تحاليل وراثية جينية','الأنشطة الطبية'],['صيانة جامع خادم الحرمين الشريفين'],['توريد كاميرا تصوير فوتوغرافي احترافية'],['توريد قطع غيار سفن لمركز التموين بالأسطول الشرقي']])assert.deepEqual(fields([t,a]),[],t+' -> '+fields([t,a]))});
+ok('stage: passed deadline is never open',()=>assert(R.every(r=>r.stage!=='open'||r.due>=today)));
+ok('assistant refuses words it does not know',()=>{const names={agencies:[],companies:[]};assert(C.understand('سعر كاميرات زرقاء بالليزر',names).unknown.length>0);assert.equal(C.understand('متوسط سعر الكاميرات في جدة',names).unknown.length,0)});
+ok('calculator',()=>{const x=C.priceOf(100000,5,15,50);assert.equal(Math.round(x.price/100),123529);assert.equal(Math.round(x.vat/100),142059);assert.equal(Math.round(x.be/100),105000);assert.equal((x.unit/100).toFixed(2),'2470.59');for(const a of [[100000,5,100],[-1,5,15],[NaN,0,0]])assert(!C.priceOf(...a,null))});
+ok('no internal company flag in the public data',()=>assert(raw.every(r=>!r[9]&&!(r[6]&1))));
