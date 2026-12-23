@@ -10,7 +10,7 @@ const js=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('
 ok('scripts parse',()=>new Function(js));
 const from=js.indexOf('function priceOf'),price=js.slice(from,js.indexOf('\n}',from)+2);
 const core=js.slice(0,js.indexOf("/* ---------- الواجهة ---------- */"));
-const C=new Function(core+'\n'+price+'\nreturn {prepare,classifySlice,search,stats,understand,answerRows,companiesOf,agenciesOf,norm,priceOf}')();
+const C=new Function(core+'\n'+price+'\nreturn {prepare,classifySlice,search,stats,understand,answerRows,renewalOf,companiesOf,agenciesOf,norm,priceOf}')();
 const today='2026-12-23',R=C.prepare(raw,today);C.classifySlice(R,0,R.length);
 const fields=t=>{const row=raw[0].slice();row[1]=t[0];row[4]=t[1]||'تجارة';const r=C.prepare([row],today);C.classifySlice(r,0,1);return r[0].fields};
 ok('search: word order, Arabic digits, no result',()=>{const n=q=>C.search(R,q).length;assert(n('كاميرات جدة')>0);assert.equal(n('كاميرات جدة'),n('جدة كاميرات'));assert.equal(n('٢٦٠٥٣٩٠٠٧٤٤٥'),1);assert.equal(n('zzzzqq'),0)});
@@ -26,4 +26,11 @@ ok('home indicators equal a direct count of the register',()=>{
  assert.equal(S.sum.months.reduce((n,m)=>n+m[1],0),raw.length)});
 ok('IT and telecom fields keep the original definition (Etimad activity)',()=>{const n=f=>R.filter(r=>r.fields.includes(f)).length;assert.equal(n('it'),raw.filter(r=>r[6]&4).length);assert.equal(n('telecom'),raw.filter(r=>r[6]&8).length)});
 ok('authority groups cover every tender once',()=>assert.equal([...C.agenciesOf(R).values()].reduce((n,a)=>n+a.rows.length,0),raw.length));
+ok('renewal radar: one year by default, stated term wins, purchases stay out',()=>{
+ const mk=(title,pub='2026-02-10')=>{const row=raw.find(r=>r[7].length&&(r[6]&4)).slice();row[1]=title;row[5]=pub;const r=C.prepare([row],today);C.classifySlice(r,0,1);return C.renewalOf(r[0])};
+ assert.equal(mk('تجديد رخص أنظمة الشبكات').key,'2027-02');assert.equal(mk('تجديد رخص أنظمة الشبكات').kind,'likely');
+ assert.equal(mk('تجديد عقد صيانة طابعات لمدة 3 سنوات').key,'2029-02');assert.equal(mk('تشغيل وصيانة نظام المراسلات').kind,'maybe');
+ assert.equal(mk('توريد وتركيب كاميرات مراقبة'),null)});
+ok('authority behaviour equals a direct count',()=>{const a=[...C.agenciesOf(R).values()].sort((x,y)=>y.rows.length-x.rows.length)[0],b=a.rows.flatMap(r=>r.t[14]);
+ assert.equal(a.bids,b.length);assert.equal(a.fail,b.filter(x=>x[1]==='غير مطابق').length);assert.equal(a.bt,a.rows.filter(r=>r.t[14].length).length)});
 ok('no internal company flag in the public data',()=>assert(raw.every(r=>!r[9]&&!(r[6]&1))));

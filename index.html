@@ -113,6 +113,9 @@ input[aria-invalid=true]{border-color:var(--warn)!important;box-shadow:0 0 0 1px
 @media(max-width:820px){.mini>:last-child:nth-child(odd){grid-column:1/-1}.acts{flex-wrap:nowrap}.acts a{flex:1 1 0;font-size:14.5px;gap:6px;padding:0 6px;white-space:nowrap}.acts svg{width:18px;height:18px}}
 [data-theme=dark] .hr a.hi{color:#120b20}
 @media(max-width:820px){.fld.mt{grid-template-columns:64px 40px 58px minmax(0,1fr)}.tctl{width:100%}.tctl select{flex:1 1 100%}.tctl .seg{flex:1}.tctl .seg button{flex:1}.herotop .acts{margin-top:0}}
+.row.g{grid-template-columns:34px minmax(0,1fr) 84px 96px 104px 116px 130px}.wn{font-weight:500;font-size:14.5px}.cols .on i{background:var(--gold)}.f.four1{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}.row .tag{margin-top:3px}
+@media(max-width:1080px){.row.g{grid-template-columns:28px minmax(0,1fr) 76px 90px 100px 110px}.row.g .hidem{display:none}}
+@media(max-width:820px){.row.g{grid-template-columns:26px minmax(0,1fr) auto}.row.g .hidep{display:none}.f.four1{grid-template-columns:repeat(2,minmax(0,1fr))}.herotop .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.row small .tag{font-size:12.5px}}
 </style></head><body>
 <a class="skip" href="#main" id="skip"></a>
 <header class="top"><div class="in"><a class="brand" href="#overview"><i>MS</i><span data-t="brand"></span></a><nav class="nav" id="nav"></nav><div class="set"><button type="button" id="lang"></button><button type="button" id="theme"></button></div></div></header>
@@ -250,12 +253,25 @@ function companiesOf(rows){
  }
  return m;
 }
+/* رادار التجديد: عقد اترسّى والمتوقع يتطرح تاني بعد مدته. تجديد واشتراك ورخص = مرجّح، وتشغيل وصيانة ودعم = محتمل */
+const RX_REN=/تجديد|اشتراك|رخص|ترخيص|تراخيص|renewal|subscription|licen[sc]e/,RX_OP=/(?:^| )(?:ال)?(?:تشغيل|صيانه|دعم فني|خدمات مداره|استضافه)|الدعم الفني|الخدمات المداره|managed services|maintenance/,RX_NOT=/استشار|ترقيه عدد|استخدام المياه|مبني|قطع غيار|اصلاح/,RX_BUY=/توريد|تركيب|تامين|انشاء|شراء|اعمال/;
+const NUM={'سنه':12,'عام':12,'سنتين':24,'سنتان':24,'عامين':24,'ثلاث':36,'اربع':48,'خمس':60};
+function termOf(s){
+ let m=s.match(/(\d+) ?(?:شهر|اشهر|شهرا)(?![ء-ي])/);if(m)return +m[1];if(/شهرين/.test(s))return 2;
+ m=s.match(/(\d) ?(?:سنوات|اعوام|سنه)/);if(m)return m[1]*12;m=s.match(/(ثلاث|اربع|خمس) (?:سنوات|اعوام)/)||s.match(/(سنتين|سنتان|عامين)/)||s.match(/لمده (سنه|عام)/);return m?NUM[m[1]]:0;
+}
+function renewalOf(r){
+ if(r.stage!=='awarded'||!r.fields?.length||RX_NOT.test(r.nt))return null;
+ const kind=RX_REN.test(r.nt)?(RX_BUY.test(r.nt)&&!/تجديد|اشتراك|renewal|subscription/.test(r.nt)?'maybe':'likely'):RX_OP.test(r.nt)&&!RX_BUY.test(r.nt)?'maybe':'';if(!kind)return null;
+ const term=termOf(r.nt),n=(+r.pub.slice(0,4))*12+(+r.pub.slice(5,7))-1+(term||12);if(term&&term<6)return null;
+ return {r,kind,term,n,key:Math.floor(n/12)+'-'+String(n%12+1).padStart(2,'0')};
+}
 /* الجهة من غير اسم الإدارة، زي النسخة الأصلية */
 const orgNames=new Map();
 const orgOf=memo(s=>{const a=String(s||'').split(/\s[-–—]\s/)[0].trim()||s,n=norm(a);if(!orgNames.has(n))orgNames.set(n,a);return orgNames.get(n)});
 function agenciesOf(rows){
  const m=new Map();
- for(const r of rows){let a=m.get(r.org);if(!a)m.set(r.org,a={name:r.org,rows:[],awarded:0,open:0,sum:0});a.rows.push(r);if(r.stage==='awarded'){a.awarded++;a.sum+=r.value}if(r.stage==='open')a.open++}
+ for(const r of rows){let a=m.get(r.org);if(!a)m.set(r.org,a={name:r.org,rows:[],awarded:0,open:0,sum:0,bt:0,bids:0,fail:0,one:0,firms:new Set()});a.rows.push(r);const b=r.t[F.bidders];if(b.length){a.bt++;a.bids+=b.length;if(b.length===1)a.one++;for(const x of b){a.firms.add(x[0]);if(x[1]==='غير مطابق')a.fail++}}if(r.stage==='awarded'){a.awarded++;a.sum+=r.value}if(r.stage==='open')a.open++}
  return m;
 }
 /* المساعد: يفهم شروط محددة، ويقول فهم إيه، ويرفض لو فيه كلمة ما عرفهاش */
@@ -325,7 +341,7 @@ similar:['منافسات مشابهة','Similar tenders'],part:['المشارك�
 findC:['ابحث باسم الشركة','Search companies'],findA:['ابحث باسم الجهة','Search authorities'],onlyTech:['قطاع التقنية','Technology'],everyone:['جميع القطاعات','All sectors'],nComp:[n=>`${fmt(n)} شركة`,n=>`${fmt(n)} companies`],nAg:[n=>`${fmt(n)} جهة`,n=>`${fmt(n)} authorities`],
 median:['وسيط قيمة الترسية','Median award'],mid:['النصف الأوسط','Middle half'],range:['المدى','Range'],awards:['الترسيات','Awards'],nearest:['جهات ومنافسات مماثلة','Comparable tenders'],
 cost:['التكلفة الأساسية','Base cost'],risk:['احتياطي المخاطر','Risk reserve'],margin:['هامش الربح المستهدف','Target profit margin'],qty:['الكمية','Quantity'],pr:['حد تحقيق الهامش','Price for target margin'],vat:['شامل الضريبة 15%','With 15% VAT'],be:['حد التعادل','Break-even'],pf:['الربح بعد الاحتياطي','Profit after reserve'],unit:['سعر الوحدة','Unit price'],vsM:['عن وسيط السوق','vs market median'],above1:['أعلى من','Above'],ofAw:['من الترسيات','of awards'],mkt:['مقارنة الترسيات','Award comparison'],topW:['الأكثر فوزًا','Most wins'],yours:['سعرك','Your price'],pq:['كلمات النطاق','Scope keywords'],
-avgB:['متوسط العروض','Average bids'],lead:['مهلة التقديم','Days to bid'],dayU:[n=>`${n} يومًا`,n=>`${n} days`],peak:['ذروة النشر','Peak month'],season2:[()=>'خطة الرصد والتجهيز '+(+yr()+1),()=>(+yr()+1)+' preparation plan'],renew:['تجديدات متوقعة خلال 90 يومًا','Renewals expected within 90 days'],failR:['غير مطابق فنيًا','Non-compliant'],top3:['حصة أعلى 3 شركات','Top 3 share'],dist:['قيم الترسيات','Award values'],comp:['عدد المتقدمين','Bidders per tender'],byReg:['المناطق','Regions'],month1:['شهر النشر','Publication month'],
+avgB:['متوسط العروض','Average bids'],lead:['مهلة التقديم','Days to bid'],dayU:[n=>`${n} يومًا`,n=>`${n} days`],peak:['ذروة النشر','Peak month'],season2:[()=>'خطة الرصد والتجهيز '+(+yr()+1),()=>(+yr()+1)+' preparation plan'],radar:['رادار التجديد','Renewal radar'],exp27:[()=>'متوقع طرحها في '+(+yr()+1),()=>'Expected in '+(+yr()+1)],val26:[()=>'قيمتها في '+yr(),()=>'Value in '+yr()],in90:['خلال 90 يومًا','Within 90 days'],likely:['مرجّح','Likely'],maybe:['محتمل','Possible'],kindF:['الاحتمال','Likelihood'],nowS:['المورد الحالي','Current supplier'],exMon:['شهر الطرح المتوقع','Expected month'],beh:['سلوك الجهة','Authority behaviour'],firms:['شركات قدّمت','Companies that bid'],one1:['بمتقدم واحد','Single bidder'],byB:['بمتوسط العروض','By average bids'],byX:['بنسبة غير المطابق','By non-compliance'],failR:['غير مطابق فنيًا','Non-compliant'],top3:['حصة أعلى 3 شركات','Top 3 share'],dist:['قيم الترسيات','Award values'],comp:['عدد المتقدمين','Bidders per tender'],byReg:['المناطق','Regions'],month1:['شهر النشر','Publication month'],
 aT:['اسأل المرصد','Ask the portal'],aGo:['اسأل','Ask'],unk:['لم أفهم','I did not understand'],cant:['خارج البيانات','Outside the data'],seeT:['عرض المنافسات','See the tenders'],noRef:['هذا الرقم غير موجود في البيانات الحالية.','This reference is not in the current data.'],zero:['لا توجد منافسات مطابقة في البيانات الحالية.','No matching tenders in the current data.'],searchIt:['ابحث في المنافسات','Search tenders'],season:['أكثر شهور النشر','Busiest publication months'],
 loading:['جارٍ تحميل السجل…','Loading the register…'],fail:['تعذر تحميل البيانات','The data could not be loaded'],
 foot1:['محمد صفوت · تحليل مستقل','Mohamed Safwat · Independent analysis'],src:['المصدر: منصة اعتماد','Source: Etimad'],title:['المنافسة','Tender'],
@@ -347,7 +363,7 @@ const pct=(a,b)=>b?(100*a/b).toFixed(a/b<.1?1:0)+'%':'0%';
 
 /* ---------- الحالة والروابط ---------- */
 let R=[],today=riyadhToday(),ready=false,techReady=false,cache={},cur={view:'',p:{}},SUM=null;
-const VIEWS=['overview','tenders','agencies','companies','analysis','open','calc','year','ask'];
+const VIEWS=['overview','tenders','agencies','companies','analysis','open','calc','year','radar','ask'];
 const parse=()=>{const h=decodeURI(location.hash.slice(1)||'overview'),i=h.indexOf('?');const v0=i<0?h:h.slice(0,i),v=v0==='prices'?'calc':v0;return {view:VIEWS.includes(v)?v:'overview',p:Object.fromEntries(new URLSearchParams(i<0?'':location.hash.slice(location.hash.indexOf('?')+1)))}};
 const href=(view,p={})=>{const q=new URLSearchParams(Object.entries(p).filter(x=>x[1]!==''&&x[1]!=null&&x[1]!==0)).toString();return '#'+view+(q?'?'+q:'')};
 const patch=x=>href(cur.view,{...cur.p,...x});
@@ -357,7 +373,7 @@ const stampOf=()=>$('etimad-published-sync')?.dataset.stamp||'';
 const companies=()=>cache.co??=companiesOf(R),agencies=()=>cache.ag??=agenciesOf(R);
 const techRows=()=>cache.tr??=R.filter(r=>r.fields?.length),techCo=()=>cache.tc??=companiesOf(techRows());
 const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const IC={overview:'M4 20V10M10 20V4M16 20v-8M21 20H3',open:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18',tenders:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',companies:'M4 21V5h9v16M13 10h7v11M7 9h3M7 13h3M7 17h3M3 21h18',analysis:'M4 19h16M6 16l4-5 3 3 5-8',calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',year:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M9 16l2 2 4-4',more:'M5 12h.01M12 12h.01M19 12h.01'};
+const IC={overview:'M4 20V10M10 20V4M16 20v-8M21 20H3',open:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18',tenders:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',companies:'M4 21V5h9v16M13 10h7v11M7 9h3M7 13h3M7 17h3M3 21h18',analysis:'M4 19h16M6 16l4-5 3 3 5-8',calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',radar:'M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4M12 8v4l3 2',year:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M9 16l2 2 4-4',more:'M5 12h.01M12 12h.01M19 12h.01'};
 
 /* ---------- ملخص سريع: نفس الحساب للأرقام الجاهزة وللبيانات الكاملة ---------- */
 function summarize(raw){
@@ -384,7 +400,7 @@ function chrome(){
 function nav(){
  const n=SUM?openCount(SUM):0;
  $('nav').innerHTML=VIEWS.map(v=>`<a href="${href(v)}"${cur.view===v?' aria-current="page"':''}>${esc(t(v))}${v==='open'&&n?`<span class="cnt num">${fmt(n)}</span>`:''}</a>`).join('');
- const rest=['agencies','companies','open','year','ask'].includes(cur.view);
+ const rest=['agencies','companies','open','year','radar','ask'].includes(cur.view);
  $('tabs').innerHTML=['overview','tenders','analysis','calc'].map(v=>`<a href="${href(v)}"${cur.view===v?' aria-current="page"':''}>${icon(IC[v])}${esc(t(v==='overview'?'home':v==='analysis'?'anS':v))}</a>`).join('')+`<button type="button" data-more${rest?' aria-current="page"':''}>${icon(IC.more)}${esc(t('more'))}</button>`;
  $('nav').setAttribute('aria-label',t('brand'));$('tabs').setAttribute('aria-label',t('brand'));
 }
@@ -407,7 +423,7 @@ function hero(){
  if(!SUM){box.innerHTML=`<div class="hero"><div class="in"><h1>${esc(t('loading'))}</h1>${stampHtml()}<div style="height:200px"></div></div></div>`;return}
  const s=SUM;
  const k=[['tenders',fmt(s.n),t('pubBids',s.bids),href('tenders')],['k3',fmt(s.won),(100*s.won/s.n).toFixed(1)+'% '+t('ofAll'),href('tenders',{s:'awarded'})],['k2',sar2(s.value),money(s.value)+' '+t('sar'),href('tenders',{s:'awarded',o:'value'})],['k4',fmt(s.winners),'',href('companies')],['k5',fmt(s.n-s.won),(100-100*s.won/s.n).toFixed(1)+'% '+t('ofAll'),href('tenders',{s:'nowinner'})]];
- box.innerHTML=`<div class="hero"><div class="in"><div class="herotop"><p class="acts">${['analysis','calc','year'].map(v=>`<a href="${href(v)}">${icon(IC[v])}${esc(t(v))}</a>`).join('')}</p><form class="find" data-find><input type="search" name="q" aria-label="${esc(t('find'))}" placeholder="${esc(t('find'))}" autocomplete="off"><button type="submit">${esc(t('go'))}</button></form></div><div class="srow">${stampHtml()}<a class="sync" href="safwat-etimad://sync">${esc(t('sync'))}</a></div>
+ box.innerHTML=`<div class="hero"><div class="in"><div class="herotop"><p class="acts">${['analysis','calc','year','radar'].map(v=>`<a href="${href(v)}">${icon(IC[v])}${esc(t(v))}</a>`).join('')}</p><form class="find" data-find><input type="search" name="q" aria-label="${esc(t('find'))}" placeholder="${esc(t('find'))}" autocomplete="off"><button type="submit">${esc(t('go'))}</button></form></div><div class="srow">${stampHtml()}<a class="sync" href="safwat-etimad://sync">${esc(t('sync'))}</a></div>
  <div class="kpis" data-first="1">${k.map(([n,v,x,h])=>`<a href="${h}"><small>${esc(t(n))}</small><b>${esc(v)}</b><small>${esc(x)||'&nbsp;'}</small></a>`).join('')}</div>
  <section class="trend" id="trend">${trend()}</section></div></div>`;
 }
@@ -475,22 +491,23 @@ function vDir(kind,fresh){
  const p=cur.p,v=$('view'),C=kind==='companies';
  if(fresh)v.innerHTML=`<div class="page"><h1 style="font-size:28px">${esc(t(kind))}</h1><div class="tools"><input type="search" id="q" aria-label="${esc(t(C?'findC':'findA'))}" placeholder="${esc(t(C?'findC':'findA'))}" autocomplete="off"><span class="x" id="segs" style="display:flex;gap:10px;flex-wrap:wrap"></span><span class="x"><button type="button" class="btn" data-export="${kind}"></button></span></div><div id="list"></div></div>`;
  if(document.activeElement!==$('q'))$('q').value=p.q||'';
- $('segs').innerHTML=`<span class="seg">${[['','byVal'],['n',C?'byCnt':'byCntA'],...(C?[['s','byPart']]:[])].map(([k,n])=>`<button type="button" data-p="o:${k}" aria-pressed="${(p.o||'')===k}">${esc(t(n))}</button>`).join('')}</span><span class="seg">${[['','everyone'],['tech','onlyTech']].map(([k,n])=>`<button type="button" data-p="f:${k}" aria-pressed="${(p.f||'')===k}">${esc(t(n))}</button>`).join('')}</span>`;
+ $('segs').innerHTML=`<span class="seg">${[['','byVal'],['n',C?'byCnt':'byCntA'],...(C?[['s','byPart']]:[['b','byB'],['x','byX']])].map(([k,n])=>`<button type="button" data-p="o:${k}" aria-pressed="${(p.o||'')===k}">${esc(t(n))}</button>`).join('')}</span><span class="seg">${[['','everyone'],['tech','onlyTech']].map(([k,n])=>`<button type="button" data-p="f:${k}" aria-pressed="${(p.f||'')===k}">${esc(t(n))}</button>`).join('')}</span>`;
  document.querySelector('[data-export]').textContent=t('exp');
  if(!ready||(p.f&&!techReady)){$('list').innerHTML=`<p class="empty" role="status">${esc(t('loading'))}</p>`;return}
  let l=[...(C?(p.f?techCo():companies()):(p.f?(cache.ta??=agenciesOf(techRows())):agencies())).values()];
  if(p.q)l=search(l,p.q,x=>x.blob??=' '+norm(x.name)+' ');
  const cn=x=>C?x.wins.length:x.rows.length;
- l.sort(p.o==='s'?(a,b)=>b.rows.length-a.rows.length||b.sum-a.sum:p.o==='n'?(a,b)=>cn(b)-cn(a)||b.sum-a.sum:(a,b)=>b.sum-a.sum||cn(b)-cn(a));lastList=l;
+ const B=x=>x.bt>=MIN?x.bids/x.bt:-1,X=x=>x.bids>=20?x.fail/x.bids:-1;
+ l.sort(!C&&p.o==='b'?(a,b)=>B(b)-B(a):!C&&p.o==='x'?(a,b)=>X(b)-X(a):p.o==='s'?(a,b)=>b.rows.length-a.rows.length||b.sum-a.sum:p.o==='n'?(a,b)=>cn(b)-cn(a)||b.sum-a.sum:(a,b)=>b.sum-a.sum||cn(b)-cn(a));lastList=l;
  const pg=Math.max(1,+p.p||1),k=C?'c':'g',n10=C?10:5,W=C?l.filter(x=>x.wins.length):l,go=x=>patch({[k]:x.name,t:'',sp:''});
  const tops=pg===1&&!p.q?`${C?`<div class="mini six" style="--n:3">${[['bidrs',l.length],['pubB',(p.f?techRows():R).reduce((n,r)=>n+r.t[F.bids],0)],['k4',W.length]].map(([n,x])=>`<div><small>${esc(t(n))}</small><b>${fmt(x)}</b></div>`).join('')}</div>`:''}<section class="two" style="padding:24px 0 28px">${[[C?(p.f?'top10nt':'top10n'):'top5n',cn,x=>fmt(cn(x))],[C?(p.f?'top10vt':'top10v'):'top5v',x=>x.sum,x=>esc(short(x.sum))]].map(([h,val,txt])=>`<div><div class="hd"><h2>${esc(t(h))}</h2></div>${rank(W.slice().sort((a,b)=>val(b)-val(a)||b.sum-a.sum||cn(b)-cn(a)).slice(0,n10),val,go,txt)}</div>`).join('')}</section><div class="hd"><h2>${esc(t(C?'dirC':'agencies'))}</h2></div>`:'';
- $('list').innerHTML=l.length?`${tops}<p class="mute" role="status" style="margin-bottom:8px">${esc(t(C?'nComp':'nAg',l.length))}</p><div class="row c mute"><span></span><span></span><span class="v hidep">${esc(t(C?'part':'k1'))}</span><span class="v hidep hidem">${esc(t(C?'wins':'k3'))}</span><span class="v">${esc(t(C?'total':'awSum'))}</span></div><ul class="rows">${l.slice((pg-1)*20,pg*20).map((x,i)=>`<li><a class="row c" href="${patch({[k]:x.name,t:'',sp:''})}"><span class="num mute">${(pg-1)*20+i+1}</span><span class="ti" dir="auto">${esc(x.name)}<small class="phonef">${C?`${esc(t('wins'))} ${fmt(x.wins.length)} / ${fmt(x.rows.length)}`:esc(t('res',x.rows.length))}</small></span><span class="v num hidep">${C?fmt(x.rows.length):fmt(x.open)}</span><span class="v num hidep hidem">${C?`${fmt(x.wins.length)} (${pct(x.wins.length,x.rows.length)})`:`${fmt(x.awarded)} / ${fmt(x.rows.length)}`}</span><span class="v"><b>${x.sum?esc(sar(x.sum)):'–'}</b></span></a></li>`).join('')}</ul>${pager(pg,l.length,20,'p')}`:`<p class="empty">${esc(t('none'))}</p>`;
+ $('list').innerHTML=l.length?`${tops}<p class="mute" role="status" style="margin-bottom:8px">${esc(t(C?'nComp':'nAg',l.length))}</p>${C?`<div class="row c mute"><span></span><span></span><span class="v hidep">${esc(t('part'))}</span><span class="v hidep hidem">${esc(t('wins'))}</span><span class="v">${esc(t('total'))}</span></div>`:`<div class="row g mute"><span></span><span></span><span class="v hidep">${esc(t('tenders'))}</span><span class="v hidep hidem">${esc(t('st_awarded'))}</span><span class="v hidep">${esc(t('avgB'))}</span><span class="v hidep">${esc(t('failR'))}</span><span class="v">${esc(t('awSum'))}</span></div>`}<ul class="rows">${l.slice((pg-1)*20,pg*20).map((x,i)=>`<li><a class="row ${C?'c':'g'}" href="${go(x)}"><span class="num mute">${(pg-1)*20+i+1}</span><span class="ti" dir="auto">${esc(x.name)}<small class="phonef">${C?`${esc(t('wins'))} ${fmt(x.wins.length)} / ${fmt(x.rows.length)}`:[t('res',x.rows.length),B(x)>=0?t('avgB')+' '+B(x).toFixed(1):'',X(x)>=0?t('failR')+' '+pct(x.fail,x.bids):''].filter(Boolean).map(esc).join(' · ')}</small></span><span class="v num hidep">${fmt(x.rows.length)}</span>${C?`<span class="v num hidep hidem">${fmt(x.wins.length)} (${pct(x.wins.length,x.rows.length)})</span>`:`<span class="v num hidep hidem">${fmt(x.awarded)}</span><span class="v num hidep">${B(x)>=0?B(x).toFixed(1):''}</span><span class="v num hidep">${X(x)>=0?pct(x.fail,x.bids):''}</span>`}<span class="v"><b>${x.sum?esc(sar(x.sum)):''}</b></span></a></li>`).join('')}</ul>${pager(pg,l.length,20,'p')}`:`<p class="empty">${esc(t('none'))}</p>`;
 }
 
 /* ---------- التحليل ---------- */
 const MIN=5; /* أقل عدد ترسيات يظهر له وسيط */
 const medT=st=>st.n>=MIN?esc(short(st.median)):'';
-const bars=(list,cls='')=>{const mx=Math.max(...list.map(x=>x.v),1);return `<div class="cols">${list.map(x=>`<${x.href?`a href="${x.href}"`:'div'} class="c1 ${x.part?'part':''}" aria-label="${esc(x.k)}: ${esc(x.s)}"><span>${x.v?esc(x.s):''}</span><i style="height:${(x.v/mx*78).toFixed(1)}%"></i></${x.href?'a':'div'}>`).join('')}</div><div class="colx" aria-hidden="true">${list.map(x=>`<span>${esc(x.k)}</span>`).join('')}</div>`};
+const bars=(list,cls='')=>{const mx=Math.max(...list.map(x=>x.v),1);return `<div class="cols">${list.map(x=>`<${x.href?`a href="${x.href}"`:'div'} class="c1 ${x.part?'part':''} ${x.cls||''}" aria-label="${esc(x.k)}: ${esc(x.s)}"><span>${x.v?esc(x.s):''}</span><i style="height:${(x.v/mx*78).toFixed(1)}%"></i></${x.href?'a':'div'}>`).join('')}</div><div class="colx" aria-hidden="true">${list.map(x=>`<span>${esc(x.k)}</span>`).join('')}</div>`};
 const VB=[[0,5e6,'50K'],[5e6,1e7,'100K'],[1e7,2.5e7,'250K'],[2.5e7,5e7,'500K'],[5e7,1e8,'1M'],[1e8,5e8,'5M'],[5e8,2e9,'20M'],[2e9,Infinity,'']];
 const vbName=(x,i)=>{const n=v=>li()?v:v.replace('K',' ألف').replace('M',' مليون');return i===0?'< '+n(x[2]):i===VB.length-1?'> '+n(VB[i-1][2]):'≤ '+n(x[2])};
 const regHit=(r,v)=>!v||(v==='west'?r.regions.includes('makkah')||r.regions.includes('madinah'):r.regions.includes(v));
@@ -545,14 +562,30 @@ function vAnalysis(fresh){
 /* ---------- حصاد السنة: مؤشرات الاستعداد للسنة الجديدة ---------- */
 const avgBids=l=>{const z=l.filter(r=>r.t[F.bids]>0);return z.length>=MIN?z.reduce((n,r)=>n+r.t[F.bids],0)/z.length:null};
 const failPct=l=>{let n=0,b=0;for(const r of l)for(const x of r.t[F.bidders]){n++;if(x[1]==='غير مطابق')b++}return n>=20?pct(b,n):''};
-/* منافسات تجديد اترسّت: ميعادها التقريبي نفس تاريخ نشرها بعد سنة */
-const RENEW=/تجديد|اشتراك|renewal|subscription/;
-const renewals=(l,days)=>l.filter(r=>r.stage==='awarded'&&RENEW.test(r.nt)&&!/(?:سنتين|سنتان|ثلاث|3) ?سنوات|سنتين|24 شهر|36 شهر/.test(r.nt)).map(r=>({r,on:(+r.pub.slice(0,4)+1)+r.pub.slice(4)})).filter(x=>{const d=dayNo(x.on)-dayNo(today);return d>=0&&d<=days}).sort((a,b)=>b.r.value-a.r.value);
+/* رادار التجديد */
+const radarAll=()=>cache.rad??=R.map(renewalOf).filter(x=>x&&x.key.startsWith(String(+yr()+1))).sort((a,b)=>a.n-b.n||b.r.value-a.r.value);
+const mName=n=>t(MN[(n+120)%12]),win=x=>{const a=x.n-1,b=x.n+1,ya=Math.floor(a/12),yb=Math.floor(b/12);return `≈ ${mName(a)}${ya!==yb?' '+ya:''} – ${mName(b)} ${yb}`};
+const near=x=>x.n-(+today.slice(0,4)*12+ +today.slice(5,7)-1)<=3;
+const rowR=x=>`<li><a class="row t" href="${patch({t:x.r.ref,c:'',g:'',sp:''})}"><span><span class="ti" dir="auto">${esc(x.r.title)}</span><small dir="auto">${esc(x.r.agency)}</small></span><span><b class="wn">${esc(win(x))}</b><small><span class="tag ${x.kind==='likely'?'open':''}">${esc(t(x.kind))}</span></small></span><span class="v">${x.r.value?`<b class="num">${money(x.r.value)}</b> <small style="display:inline">${esc(t('sar'))}</small>`:''}<small dir="auto">${esc(x.r.t[F.winners][0][0])}</small></span></a></li>`;
+let radarList=[];
+function vRadar(fresh){
+ const p=cur.p,v=$('view');
+ if(fresh)v.innerHTML=`<div class="page"><div class="hd"><h1 style="font-size:28px">${esc(t('radar'))} ${+yr()+1}</h1><button type="button" class="btn" data-export="radar">${esc(t('exp'))}</button></div><form class="f four1" data-filters><label>${esc(t('field'))}<select data-k="f">${opts([['',t('any')],['iot',t(FN.iot)],...FK.map(k=>[k,t(FN[k])])],p.f)}</select></label><label>${esc(t('region'))}<select data-k="r">${regionOpts(p.r)}</select></label><label>${esc(t('kindF'))}<select data-k="k">${opts([['',t('any')],['likely',t('likely')],['maybe',t('maybe')]],p.k)}</select></label><label>${esc(t('pq'))}<input type="search" id="q" autocomplete="off"></label></form><div id="list" aria-live="polite"></div></div>`;
+ if(document.activeElement!==$('q'))$('q').value=p.q||'';
+ if(!techReady){$('list').innerHTML=`<p class="empty" role="status">${esc(t('loading'))}</p>`;return}
+ let l=radarAll().filter(x=>(!p.f||inFields(x.r,[p.f]))&&regHit(x.r,p.r)&&(!p.k||x.kind===p.k));if(p.q){const h=new Set(search(l.map(x=>x.r),p.q));l=l.filter(x=>h.has(x.r))}
+ const Y=String(+yr()+1),mm=Array(12).fill(0);l.forEach(x=>mm[x.n%12]++);
+ const k=[['exp27',fmt(l.length)],['val26',esc(short(l.reduce((n,x)=>n+x.r.value,0)))],['in90',fmt(l.filter(near).length)],['likely',fmt(l.filter(x=>x.kind==='likely').length)],['maybe',fmt(l.filter(x=>x.kind==='maybe').length)]];
+ const s=radarList=p.m?l.filter(x=>x.n%12===p.m-1):l,pg=Math.max(1,+p.p||1);
+ $('list').innerHTML=l.length?`<div class="mini six" style="--n:5">${k.map(([n,x])=>`<div><small>${esc(t(n))}</small><b>${x}</b></div>`).join('')}</div>
+ <section class="blk"><div class="hd"><h2>${esc(t('exMon'))} ${Y}</h2></div>${bars(mm.map((n,i)=>({k:innerWidth<=820&&!li()?String(i+1):t(MN[i]),v:n,s:fmt(n),cls:+p.m===i+1?'on':'',href:n?patch({m:+p.m===i+1?'':i+1,p:''}):''})))}</section>
+ <section class="blk">${p.m?`<div class="chips"><a href="${patch({m:'',p:''})}">≈ ${esc(t(MN[p.m-1]))} ${Y} <span aria-hidden="true">×</span></a></div>`:''}<ul class="rows">${s.slice((pg-1)*20,pg*20).map(rowR).join('')}</ul>${pager(pg,s.length,20,'p')}</section>`:`<p class="empty">${esc(t('none'))}</p>`;
+}
 let yearData=null;
 function yearRows(){
  const Y=yr(),l=techRows().filter(r=>r.pub.startsWith(Y));
  const f=FK.map(k=>{const z=l.filter(r=>r.fields.includes(k)),m=Array(12).fill(0);z.forEach(r=>m[+r.pub.slice(5,7)-1]++);const top=[...companiesOf(z).values()].filter(c=>c.wins.length).sort((a,b)=>b.wins.length-a.wins.length||b.sum-a.sum)[0];return {k,l:z,n:z.length,st:stats(z),avg:avgBids(z),fail:failPct(z),m,plan:planOf(z)[0],top:top?.wins.length>1?top:null}}).filter(x=>x.n);
- return {Y,l,f,ren:renewals(l,90)};
+ return {Y,l,f,ren:radarAll().filter(near).sort((a,b)=>b.r.value-a.r.value)};
 }
 function vYear(){
  const v=$('view');if(!techReady){v.innerHTML=`<p class="empty" role="status">${esc(t('loading'))}</p>`;return}
@@ -562,7 +595,7 @@ function vYear(){
  v.innerHTML=`<div class="page"><div class="hd"><h1 style="font-size:28px">${esc(t('year'))} · ${esc(t('allTech'))}</h1><button type="button" class="btn" data-export="year">${esc(t('exp'))}</button></div>${[k,k2].map(k=>`<div class="mini six" style="--n:${k.length}">${k.map(([n,x])=>`<div><small>${esc(t(n))}</small><b>${x}</b></div>`).join('')}</div>`).join('')}
  <section class="blk"><div class="hd"><h2>${esc(t('prio'))}</h2></div><div class="yr">${f.map(x=>`<a href="${href('analysis',{f:x.k})}"><b>${esc(t(FN[x.k]))}</b>${cell('cnt',fmt(x.n))}${cell('st_awarded',fmt(x.l.filter(r=>r.stage==='awarded').length))}${cell('awSum',x.st.sum?esc(short(x.st.sum)):'')}${cell('med',medT(x.st))}${cell('avgB',x.avg?x.avg.toFixed(1):'')}${cell('failR',x.fail)}${cell('peak',x.plan?esc(t(MN[x.plan.i])):'')}${cell('prep',x.plan?esc(x.plan.prep):'')}${cell('topW',x.top?`<bdi>${esc(x.top.name)}</bdi> <span class="num mute">${fmt(x.top.wins.length)}</span>`:'','w')}</a>`).join('')}</div></section>
  <section class="blk"><div class="hd"><h2>${esc(t('season2'))}</h2></div><div class="heat"><div class="hr" aria-hidden="true"><b></b>${MN.map((m,i)=>`<span>${innerWidth<=820?i+1:esc(t(m))}</span>`).join('')}</div>${f.map(x=>`<div class="hr"><b>${esc(t(FN[x.k]))}</b>${x.m.map((n,i)=>{const mm=Y+'-'+String(i+1).padStart(2,'0');return n?`<a href="${href('tenders',{f:x.k,a:mm+'-01',b:monthEnd(mm)})}" style="--h:${Math.round(12+88*Math.sqrt(n/Math.max(...x.m,4)))}%" class="${n/Math.max(...x.m,4)>.75?'hi':''}" aria-label="${esc(t(FN[x.k]))}، ${esc(t(MN[i]))}: ${n}">${n}</a>`:'<span></span>'}).join('')}</div>`).join('')}</div></section>
- ${ren.length?`<section class="blk"><div class="hd"><h2>${esc(t('renew'))}</h2><span class="mute num">${fmt(ren.length)}</span></div><ul class="rows">${ren.slice(0,12).map(({r,on})=>`<li><a class="row t" href="${patch({t:r.ref})}"><span><span class="ti" dir="auto">${esc(r.title)}</span><small dir="auto">${esc(r.agency)}</small></span><span><span class="tag soon">≈ ${esc(date(on))}</span></span><span class="v"><b class="num">${money(r.value)}</b> <small style="display:inline">${esc(t('sar'))}</small><small dir="auto">${esc(r.t[F.winners][0][0])}</small></span></a></li>`).join('')}</ul></section>`:''}</div>`;
+ ${ren.length?`<section class="blk"><div class="hd"><h2>${esc(t('radar'))} <span class="mute">${esc(t('in90'))}</span></h2><a href="${href('radar')}">${esc(t('all'))}</a></div><ul class="rows">${ren.slice(0,8).map(rowR).join('')}</ul></section>`:''}</div>`;
 }
 
 /* ---------- الحاسبة ---------- */
@@ -665,7 +698,7 @@ function sheet(){
    const group=new Map();if(C)for(const r of o.wins)group.set(r.org,(group.get(r.org)||0)+1);else for(const r of o.rows)for(const [n,v] of r.t[F.winners])group.set(n,(group.get(n)||0)+(v>0?v:0));
    const g=[...group].map(([name,v])=>({name,v})).sort((a,b)=>b.v-a.v).slice(0,5);
    const mm=SUM.months.map(m=>[m[0],0,0,0]),ix=new Map(mm.map((m,i)=>[m[0],i]));if(!C)for(const r of o.rows){const z=mm[ix.get(r.pub.slice(0,7))];z[1]++;if(r.value>0){z[2]++;z[3]+=r.value}}const mx=Math.max(...mm.map(m=>m[1]),1);
-   body=`<h2 dir="auto">${esc(o.name)}</h2>${mini(C?[['part',fmt(o.rows.length)],['wins',`${fmt(o.wins.length)} (${pct(o.wins.length,o.rows.length)})`],['total',esc(short(o.sum))],['failed',fmt(o.failed)]]:[['tenders',fmt(o.rows.length)],['k1',fmt(o.open)],['k3',fmt(o.awarded)],['awSum',esc(short(o.sum))]])}${C?'':`<h3>${esc(t('perM'))}</h3><div class="fld mt fldh" aria-hidden="true"><span>${esc(t('mon'))}</span><span></span><span class="v">${esc(t('cnt'))}</span><span class="v">${esc(t('valued'))}</span><span class="v">${esc(t('awSum'))}</span></div>${mm.filter(m=>m[1]).map(m=>`<a class="fld mt" href="${href('tenders',{ag:o.name,a:m[0]+'-01',b:monthEnd(m[0])})}"><span>${esc(t(MN[+m[0].slice(5)-1]))}</span><span class="bar" style="width:${(m[1]/mx*100).toFixed(1)}%"></span><span class="v num">${fmt(m[1])}</span><span class="v num">${m[2]?fmt(m[2]):''}</span><span class="v">${m[3]?esc(short(m[3])):''}</span></a>`).join('')}`}${g.length?`<h3>${esc(t(C?'topBuy':'topWin'))}</h3>${rank(g,x=>x.v,x=>patch(C?{g:x.name,c:'',sp:''}:{c:x.name,g:'',sp:''}),x=>C?fmt(x.v):esc(short(x.v)))}`:''}<h3>${esc(t('itsT'))}</h3><ul class="rows">${l.slice((pg-1)*12,pg*12).map(r=>rowS(r,C?key:'')).join('')}</ul>${pager(pg,l.length,12,'sp')}`;
+   body=`<h2 dir="auto">${esc(o.name)}</h2>${mini(C?[['part',fmt(o.rows.length)],['wins',`${fmt(o.wins.length)} (${pct(o.wins.length,o.rows.length)})`],['total',esc(short(o.sum))],['failed',fmt(o.failed)]]:[['tenders',fmt(o.rows.length)],['k1',fmt(o.open)],['k3',fmt(o.awarded)],['awSum',esc(short(o.sum))]])}${!C&&o.bt>=MIN?`<h3>${esc(t('beh'))}</h3>${mini([['avgB',(o.bids/o.bt).toFixed(1)],...(o.bids>=20?[['failR',pct(o.fail,o.bids)]]:[]),['one1',pct(o.one,o.bt)],['firms',fmt(o.firms.size)]])}`:''}${C?'':`<h3>${esc(t('perM'))}</h3><div class="fld mt fldh" aria-hidden="true"><span>${esc(t('mon'))}</span><span></span><span class="v">${esc(t('cnt'))}</span><span class="v">${esc(t('valued'))}</span><span class="v">${esc(t('awSum'))}</span></div>${mm.filter(m=>m[1]).map(m=>`<a class="fld mt" href="${href('tenders',{ag:o.name,a:m[0]+'-01',b:monthEnd(m[0])})}"><span>${esc(t(MN[+m[0].slice(5)-1]))}</span><span class="bar" style="width:${(m[1]/mx*100).toFixed(1)}%"></span><span class="v num">${fmt(m[1])}</span><span class="v num">${m[2]?fmt(m[2]):''}</span><span class="v">${m[3]?esc(short(m[3])):''}</span></a>`).join('')}`}${g.length?`<h3>${esc(t(C?'topBuy':'topWin'))}</h3>${rank(g,x=>x.v,x=>patch(C?{g:x.name,c:'',sp:''}:{c:x.name,g:'',sp:''}),x=>C?fmt(x.v):esc(short(x.v)))}`:''}<h3>${esc(t('itsT'))}</h3><ul class="rows">${l.slice((pg-1)*12,pg*12).map(r=>rowS(r,C?key:'')).join('')}</ul>${pager(pg,l.length,12,'sp')}`;
   }
  }
  const top=d.dataset.key===key&&d.open?d.scrollTop:0;
@@ -693,10 +726,12 @@ function xlsx(name,sheets){
 function exportTenders(l,name){
  return xlsx(name,[{name:t('tenders'),w:[18,60,42,22,14,14,22,20,12,30,20,52],head:['ref','title','agencies','act','published','due','stage','awSum','bidders','region','field','etimad'].map(k=>t(k)),rows:l.map(r=>[r.ref,r.title,r.agency,r.t[F.activity],r.pub,r.due,t('st_'+r.stage),r.value?r.value/100:'',r.t[F.bids],regionText(r),(r.fields||[]).map(f=>t(FN[f])).join('، '),r.t[F.link]||''])},{name:t('k3').slice(0,30),w:[18,52,20,60],head:[t('ref'),t('winner'),t('awSum'),t('title')],rows:l.flatMap(r=>r.t[F.winners].map(w=>[r.ref,w[0],w[1]>0?w[1]/100:'',r.title]))}]);
 }
+const radarSheet=l=>({name:t('radar'),w:[18,60,44,30,12,34,18,48,52],head:['ref','title','agencies','exMon','kindF','field','val26','nowS','etimad'].map(x=>t(x)),rows:l.map(x=>[x.r.ref,x.r.title,x.r.agency,win(x),t(x.kind),x.r.fields.map(f=>t(FN[f])).join('، '),x.r.value/100,x.r.t[F.winners][0][0],x.r.t[F.link]||''])});
 function doExport(k){
  if(k==='tenders')return exportTenders(lastList,'etimad-tenders.xlsx');if(k==='sheet')return exportTenders(sheetExport,'etimad-list.xlsx');
- if(k==='year')return xlsx(`etimad-${yearData.Y}.xlsx`,[{name:t('fieldsT'),w:[34,10,14,18,14,16,14,14,18,48],head:['fld','cnt','st_awarded','awSum','med','avgB','failR','peak','prep','topW'].map(x=>t(x)),rows:yearData.f.map(x=>[t(FN[x.k]),x.n,x.l.filter(r=>r.stage==='awarded').length,x.st.sum/100,x.st.n>=MIN?x.st.median/100:'',x.avg?+x.avg.toFixed(1):'',x.fail,x.plan?t(MN[x.plan.i]):'',x.plan?.prep||'',x.top?.name||''])},{name:t('season2'),w:[28,...Array(12).fill(10)],head:[t('fld'),...MN.map(m=>t(m))],rows:yearData.f.map(x=>[t(FN[x.k]),...x.m])},{name:t('renew').slice(0,30),w:[18,60,44,14,18,48],head:['ref','title','agencies','due','awSum','winner'].map(x=>t(x)),rows:yearData.ren.map(({r,on})=>[r.ref,r.title,r.agency,'≈ '+on,r.value/100,r.t[F.winners][0][0]])}]);
- const C=k==='companies';return xlsx(`etimad-${k}.xlsx`,[{name:t(k),w:[56,14,14,14,20],head:C?[t(k),t('part'),t('wins'),t('failed'),t('total')]:[t(k),t('tenders'),t('k1'),t('st_awarded'),t('awSum')],rows:lastList.map(x=>C?[x.name,x.rows.length,x.wins.length,x.failed,x.sum/100]:[x.name,x.rows.length,x.open,x.awarded,x.sum/100])}]);
+ if(k==='year')return xlsx(`etimad-${yearData.Y}.xlsx`,[{name:t('fieldsT'),w:[34,10,14,18,14,16,14,14,18,48],head:['fld','cnt','st_awarded','awSum','med','avgB','failR','peak','prep','topW'].map(x=>t(x)),rows:yearData.f.map(x=>[t(FN[x.k]),x.n,x.l.filter(r=>r.stage==='awarded').length,x.st.sum/100,x.st.n>=MIN?x.st.median/100:'',x.avg?+x.avg.toFixed(1):'',x.fail,x.plan?t(MN[x.plan.i]):'',x.plan?.prep||'',x.top?.name||''])},{name:t('season2'),w:[28,...Array(12).fill(10)],head:[t('fld'),...MN.map(m=>t(m))],rows:yearData.f.map(x=>[t(FN[x.k]),...x.m])},radarSheet(radarAll())]);
+ if(k==='radar')return xlsx('etimad-renewals.xlsx',[radarSheet(radarList)]);
+ const C=k==='companies';return xlsx(`etimad-${k}.xlsx`,[{name:t(k),w:[56,14,14,14,20,16,16,16,16],head:C?[t(k),t('part'),t('wins'),t('failed'),t('total')]:[t(k),t('tenders'),t('k1'),t('st_awarded'),t('awSum'),t('avgB'),t('failR'),t('one1'),t('firms')],rows:lastList.map(x=>C?[x.name,x.rows.length,x.wins.length,x.failed,x.sum/100]:[x.name,x.rows.length,x.open,x.awarded,x.sum/100,x.bt>=MIN?+(x.bids/x.bt).toFixed(1):'',x.bids>=20?pct(x.fail,x.bids):'',x.bt>=MIN?pct(x.one,x.bt):'',x.bt?x.firms.size:''])}]);
 }
 /* ---------- قالب ومعاينة ملف Excel (من النسخة الأصلية) ---------- */
 function sampleFail(code,sheet=''){const e=Error(code);e.sheet=sheet;throw e}
@@ -799,7 +834,7 @@ function render(force){
  cur=n;
  if(!same){
   nav();if(fresh)hero();
-  if(cur.view==='overview')vOverview();else if(cur.view==='open')vTenders(true,fresh);else if(cur.view==='tenders')vTenders(false,fresh);else if(cur.view==='analysis')vAnalysis(fresh);else if(cur.view==='calc')vCalc(fresh);else if(cur.view==='year')vYear();else if(cur.view==='ask')vAsk(fresh);else vDir(cur.view,fresh);
+  if(cur.view==='overview')vOverview();else if(cur.view==='open')vTenders(true,fresh);else if(cur.view==='tenders')vTenders(false,fresh);else if(cur.view==='analysis')vAnalysis(fresh);else if(cur.view==='calc')vCalc(fresh);else if(cur.view==='year')vYear();else if(cur.view==='radar')vRadar(fresh);else if(cur.view==='ask')vAsk(fresh);else vDir(cur.view,fresh);
   if(fresh&&!force)scrollTo(0,0);else if(pageMove)$('view').scrollIntoView();
  }
  for(const e of document.querySelectorAll('#view [data-filters] [data-k]'))if(e!==document.activeElement&&e.value!==(cur.p[e.dataset.k]||(cur.view==='analysis'&&e.dataset.k==='f'?AF:'')))e.value=cur.p[e.dataset.k]||(cur.view==='analysis'&&e.dataset.k==='f'?AF:'');
@@ -835,7 +870,7 @@ document.addEventListener('click',async e=>{
  else if(b.dataset.p!==undefined){const [k,m]=b.dataset.p.split(':');go(href(cur.view,{...base(cur.p),[k]:m,p:''}))}
  else if(b.dataset.export)doExport(b.dataset.export);
  else if('openfilter' in b.dataset){$('pop').innerHTML=`<h2 style="margin-bottom:14px">${esc(t('filt'))}</h2>${filterForm(cur.p,cur.view==='open')}<p style="margin-top:16px"><button type="button" class="btn go" id="popcount" data-closepop style="width:100%;justify-content:center">${esc(t('show',lastList.length))}</button></p>`;$('pop').showModal()}
- else if('more' in b.dataset){$('pop').innerHTML=`<ul class="rows">${['agencies','companies','open','year','ask'].map(v=>`<li><a class="row" href="${href(v)}" data-closepop style="font-size:18px">${esc(t(v))}</a></li>`).join('')}</ul><p style="margin-top:14px"><button type="button" class="btn" data-closepop>${esc(t('close'))}</button></p>`;$('pop').showModal()}
+ else if('more' in b.dataset){$('pop').innerHTML=`<ul class="rows">${['agencies','companies','open','year','radar','ask'].map(v=>`<li><a class="row" href="${href(v)}" data-closepop style="font-size:18px">${esc(t(v))}</a></li>`).join('')}</ul><p style="margin-top:14px"><button type="button" class="btn" data-closepop>${esc(t('close'))}</button></p>`;$('pop').showModal()}
  else if('xl' in b.dataset)openX();
  else if('closepop' in b.dataset)$('pop').close();
  else if('close' in b.dataset)$('sheet').close();
@@ -857,7 +892,7 @@ async function boot(){
  SUM=summarize(raw);R=prepare(raw,today);ready=true;hero();nav();render(true);document.body.dataset.ready='1';
  for(let i=0;i<R.length;i+=1500){classifySlice(R,i,i+1500);await new Promise(r=>setTimeout(r,0))}
  techReady=true;
- const y=scrollY;if(cur.view==='overview')vOverview();else if(cur.view==='ask')vAsk(false);else if(cur.view==='analysis')vAnalysis(false);else if(cur.view==='calc')vCalc(false);else if(cur.view==='year')vYear();else if(cur.p.f){if(['open','tenders'].includes(cur.view))vTenders(cur.view==='open',false);else vDir(cur.view,false)}
+ const y=scrollY;if(cur.view==='overview')vOverview();else if(cur.view==='ask')vAsk(false);else if(cur.view==='analysis')vAnalysis(false);else if(cur.view==='calc')vCalc(false);else if(cur.view==='year')vYear();else if(cur.view==='radar')vRadar(false);else if(cur.p.f){if(['open','tenders'].includes(cur.view))vTenders(cur.view==='open',false);else vDir(cur.view,false)}
  if(cur.p.t||cur.p.c||cur.p.g)sheet();scrollTo(0,y);document.body.dataset.tech='1';
 }
 const start=()=>boot().catch(e=>{console.error(e);$('view').innerHTML=`<p class="note">${esc(t('fail'))}</p>`});
