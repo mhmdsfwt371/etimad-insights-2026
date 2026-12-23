@@ -9,8 +9,8 @@ ok('rows have the expected shape',()=>{assert(raw.length>=26237,'rows: '+raw.len
 const js=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 ok('scripts parse',()=>new Function(js));
 const from=js.indexOf('function priceOf'),price=js.slice(from,js.indexOf('\n}',from)+2);
-const core=js.slice(0,js.indexOf("/* ---------- الواجهة ---------- */"));
-const C=new Function(core+'\n'+price+'\nreturn {prepare,classifySlice,search,stats,understand,answerRows,renewalOf,companiesOf,agenciesOf,norm,priceOf}')();
+const core=js.slice(0,js.indexOf('const $=id=>'));
+const C=new Function(core+'\n'+price+'\nreturn {prepare,classifySlice,search,stats,understand,answerRows,renewalOf,renewalsOf,companiesOf,agenciesOf,norm,priceOf}')();
 const today='2026-12-23',R=C.prepare(raw,today);C.classifySlice(R,0,R.length);
 const fields=t=>{const row=raw[0].slice();row[1]=t[0];row[4]=t[1]||'تجارة';const r=C.prepare([row],today);C.classifySlice(r,0,1);return r[0].fields};
 ok('search: word order, Arabic digits, no result',()=>{const n=q=>C.search(R,q).length;assert(n('كاميرات جدة')>0);assert.equal(n('كاميرات جدة'),n('جدة كاميرات'));assert.equal(n('٢٦٠٥٣٩٠٠٧٤٤٥'),1);assert.equal(n('zzzzqq'),0)});
@@ -36,3 +36,11 @@ ok('authority behaviour equals a direct count',()=>{const a=[...C.agenciesOf(R).
 ok('no internal company flag in the public data',()=>assert(raw.every(r=>!r[9]&&!(r[6]&1))));
 ok('winner gap: known authorities, sane percentages, no company names',()=>{assert(html.indexOf('id="gap"')<html.indexOf("$('gap')"),'gap block must come before the script');const g=JSON.parse(html.match(/id="gap">([\s\S]*?)<\/script>/)[1]),names=new Set([...C.agenciesOf(R).values()].map(a=>C.norm(a.name)));
  for(const [k,v] of Object.entries(g.o)){assert(names.has(C.norm(k)),k);assert(v.length===2&&v[0]>=5&&v[1]>=0&&v[1]<100,k)}});
+ok('search: exact names, Farsi letters, no stray matches',()=>{const n=q=>C.search(R,q).length,org=q=>R.filter(r=>C.norm(r.org)===C.norm(q)).length;
+ assert(n('وزارة الداخلية')<400,'interior '+n('وزارة الداخلية'));assert(n('وزارة الداخلية')>=org('وزارة الداخلية'));assert.equal(n('الشؤون الصحية بوزارة الحرس الوطني'),org('الشؤون الصحية بوزارة الحرس الوطني'));assert(n('كاميرا')>=n('كاميرات جدة'))});
+ok('assistant: limits, quarters and counts are applied or refused',()=>{const names={agencies:[...C.agenciesOf(R).keys()].map(name=>({name,k:C.norm(name)})),companies:[]},u=q=>C.understand(q,names),count=q=>C.answerRows(R,u(q)).length,won=(a,b)=>raw.filter(r=>{const v=r[7].reduce((n,w)=>n+w[1],0);return r[7].length&&v>0&&v>a&&v<b}).length;
+ assert.equal(count('منافسات أقل من مليون'),won(0,1e8));assert.equal(count('منافسات بين 1 و 5 مليون'),won(1e8-1,5e8+1));assert.equal(count('منافسات الربع الثاني'),raw.filter(r=>r[5]>='2026-04'&&r[5]<'2026-07').length);
+ assert.equal(u('كم جهة').kind,'nagencies');assert.equal(u('عدد الشركات').kind,'ncompanies');assert.equal(u('أقل سعر كاميرات').kind,'lowest');assert(u('أعلى 5 جهات هذا الأسبوع').unknown.length>0);
+ assert.equal(count('كم منافسة في وزارة الداخلية'),R.filter(r=>r.org==='وزارة الداخلية').length)});
+ok('radar: a tender floated again replaces the older one',()=>{const a=C.renewalsOf(R),b=R.map(C.renewalOf).filter(Boolean);assert(a.length<b.length);const seen=new Set();for(const x of a){const k=x.r.org+'|'+x.r.title;assert(!seen.has(k),k);seen.add(k)}});
+ok('nothing private in the page source',()=>{assert(!/chatgpt\.site|safwat-etimad:/i.test(html));for(const u of html.slice(0,html.indexOf('<script id="data"')).match(/https?:\/\/[\w.-]+/g)||[])assert(/schemas\.openxmlformats\.org|tenders\.etimad/.test(u),u)});
