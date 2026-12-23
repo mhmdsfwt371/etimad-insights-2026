@@ -34,3 +34,5 @@ ok('renewal radar: one year by default, stated term wins, purchases stay out',()
 ok('authority behaviour equals a direct count',()=>{const a=[...C.agenciesOf(R).values()].sort((x,y)=>y.rows.length-x.rows.length)[0],b=a.rows.flatMap(r=>r.t[14]);
  assert.equal(a.bids,b.length);assert.equal(a.fail,b.filter(x=>x[1]==='غير مطابق').length);assert.equal(a.bt,a.rows.filter(r=>r.t[14].length).length)});
 ok('no internal company flag in the public data',()=>assert(raw.every(r=>!r[9]&&!(r[6]&1))));
+ok('winner gap: known authorities, sane percentages, no company names',()=>{const g=JSON.parse(html.match(/id="gap">([\s\S]*?)<\/script>/)[1]),names=new Set([...C.agenciesOf(R).values()].map(a=>C.norm(a.name)));
+ for(const [k,v] of Object.entries(g.o)){assert(names.has(C.norm(k)),k);assert(v.length===2&&v[0]>=5&&v[1]>=0&&v[1]<100,k)}});
