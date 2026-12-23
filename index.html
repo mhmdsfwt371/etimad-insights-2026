@@ -706,7 +706,7 @@ function sheet(){
  const top=d.dataset.key===key&&d.open?d.scrollTop:0;
  d.innerHTML=`<div class="bar1">${link?`<a class="btn go" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(t('etimad'))}</a>`:''}${sheetExport?`<button type="button" class="btn" data-export="sheet">${esc(t('exp'))}</button>`:''}<button type="button" class="btn" data-copy>${esc(t('copy'))}</button><button type="button" class="btn" data-close>${esc(t('close'))}</button></div><div class="bd">${body}</div>`;
  d.setAttribute('aria-label',t(p.t?'title':p.c?'companies':'agencies'));
- if(!d.open){d.dataset.from=history.length;d.showModal()}d.dataset.key=key;d.scrollTop=top;
+ if(!d.open)d.showModal()d.dataset.key=key;d.scrollTop=top;
 }
 function rowS(r,who=''){
  const w=who?r.t[F.winners].find(x=>x[0]===who):r.t[F.winners][0],no=who&&!w&&r.t[F.bidders].find(x=>x[0]===who)?.[1]==='غير مطابق';
@@ -838,7 +838,7 @@ function render(force){
 }
 const go=h=>{location.hash=h};
 function pickName(k,name){const e=document.querySelector(`[data-name=${k}]`);if(e)e.value='';const old=k==='ag'&&cur.p.ag?cur.p.ag.split('|'):[];go(href('analysis',{...base(cur.p),[k]:k==='ag'?[...new Set([...old,name])].join('|'):name}))}
-let timer,depth=0;
+let timer;
 document.addEventListener('input',e=>{
  if(e.target.id==='q'&&cur.view!=='ask'){clearTimeout(timer);const v=e.target.value,w=cur.view;timer=setTimeout(()=>{if(cur.view!==w)return;history.replaceState(null,'',href(cur.view,{...base(cur.p),q:v.trim(),p:''}));render()},220)}
  const k=e.target.dataset?.calc;if(k){calcIn[k]=e.target.value;calc()}
@@ -873,8 +873,10 @@ document.addEventListener('click',async e=>{
  else if('copy' in b.dataset){try{await navigator.clipboard.writeText(location.href);b.textContent=t('copied')}catch{b.textContent=t('noCopy')}}
  else if(b.tagName==='DIALOG'&&e.target===b)b.close();
 });
-$('sheet').addEventListener('close',()=>{if(!SHEET.some(k=>parse().p[k]))return;const d=history.state?.d||0;if(d)history.go(-d);else{history.replaceState(null,'',href(cur.view,base(parse().p)));render()}});
-addEventListener('hashchange',()=>{const n=parse(),open=SHEET.some(k=>n.p[k]);if(open&&history.state?.d===undefined&&n.view===cur.view&&JSON.stringify(base(n.p))===JSON.stringify(base(cur.p)))history.replaceState({d:(depth||0)+1},'',location.href);depth=open?history.state?.d||0:0;const had=$('view').contains(document.activeElement);render();if(had&&document.activeElement===document.body)$('main').focus({preventScroll:true})});
+const at=()=>window.navigation?.currentEntry?.index??-1,baseKey=n=>n.view+JSON.stringify(base(n.p));
+let home={i:-1,k:''};const noteHome=()=>{const n=parse();if(!SHEET.some(k=>n.p[k]))home={i:at(),k:baseKey(n)}};noteHome();
+$('sheet').addEventListener('close',()=>{const n=parse();if(!SHEET.some(k=>n.p[k]))return;const d=at()-home.i;if(home.i>=0&&d>0&&home.k===baseKey(n))history.go(-d);else{history.replaceState(null,'',href(n.view,base(n.p)));noteHome();render()}});
+addEventListener('hashchange',()=>{noteHome();const had=$('view').contains(document.activeElement);render();if(had&&document.activeElement===document.body)$('main').focus({preventScroll:true})});
 let wasPhone=innerWidth<=820;addEventListener('resize',()=>{const p=innerWidth<=820;if(p!==wasPhone){wasPhone=p;hero()}});
 {const q=new URLSearchParams(location.search);if(q.get('view')==='pricing')history.replaceState(null,'',location.pathname+'#calc');else if(q.get('scope')==='it')history.replaceState(null,'',location.pathname+href('tenders',{f:'tech',r:q.get('west')==='1'?'west':'',s:q.get('view')==='winners'?'awarded':''}))}
 try{const s=JSON.parse($('summary').textContent);if(s.stamp===stampOf())SUM=s.sum}catch{}
