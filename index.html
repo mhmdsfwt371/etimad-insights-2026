@@ -126,6 +126,9 @@ input[aria-invalid=true]{border-color:var(--warn)!important;box-shadow:0 0 0 1px
 .hr a{background:color-mix(in srgb,var(--heat) var(--h),var(--card))}:root{--heat:#6f49ad}[data-theme=dark]{--heat:#8a66c4}
 .tcols .part i{background:repeating-linear-gradient(135deg,#a88bdb 0 5px,transparent 5px 9px);border:1px solid #a88bdb;border-bottom:0}.tcols .peak.part i{background:repeating-linear-gradient(135deg,var(--gold) 0 5px,transparent 5px 9px);border-color:var(--gold)}
 @media(max-width:820px){.hr a,.hr span{min-height:38px}}
+.herotop{grid-template-columns:minmax(0,1fr) minmax(0,480px)}.find input{font-size:15.5px}
+@media(max-width:820px){.herotop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){[lang=en] .tcols small{font-size:10px;letter-spacing:-.2px}.tcols{gap:3px}}
 </style></head><body>
 <a class="skip" href="#main" id="skip"></a>
 <header class="top"><div class="in"><a class="brand" href="#overview"><i>MS</i><span data-t="brand"></span></a><nav class="nav" id="nav"></nav><div class="set"><button type="button" id="lang"></button><button type="button" id="theme"></button></div></div></header>
