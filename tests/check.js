@@ -44,3 +44,8 @@ ok('assistant: limits, quarters and counts are applied or refused',()=>{const na
  assert.equal(count('كم منافسة في وزارة الداخلية'),R.filter(r=>r.org==='وزارة الداخلية').length)});
 ok('radar: a tender floated again replaces the older one',()=>{const a=C.renewalsOf(R),b=R.map(C.renewalOf).filter(Boolean);assert(a.length<b.length);const seen=new Set();for(const x of a){const k=x.r.org+'|'+x.r.title;assert(!seen.has(k),k);seen.add(k)}});
 ok('nothing private in the page source',()=>{assert(!/chatgpt\.site|safwat-etimad:/i.test(html));for(const u of html.slice(0,html.indexOf('<script id="data"')).match(/https?:\/\/[\w.-]+/g)||[])assert(/schemas\.openxmlformats\.org|tenders\.etimad/.test(u),u)});
+ok('zones: the city decides, official place first',()=>{const z=(place,title='x',agency='y')=>{const row=raw[0].slice();row[12]=place;row[1]=title;row[2]=agency;const r=C.prepare([row],today)[0];return r.zones.join()+'|'+r.zone.city};
+ assert.equal(z('داخل المملكة منطقة مكة المكرمة جدة','كاميرات الدمام'),'west|جدة');assert.equal(z('داخل المملكة المنطقة الشرقية الدمام'),'east|الدمام');assert.equal(z('داخل المملكة منطقة الرياض الرياض'),'central|الرياض');
+ assert.equal(z('داخل المملكة منطقة نجران نجران'),'south|نجران');assert.equal(z('داخل المملكة منطقة تبوك تبوك'),'north|تبوك');assert.equal(z('داخل المملكة منطقة الرياض الرياض منطقة عسير ابها'),'south,central|الرياض، عسير');
+ assert.equal(z(null,'كاميرات بمدينة أبها'),'south|أبها');assert.equal(z(null,'كاميرات','أمانة منطقة تبوك'),'north|تبوك');assert.equal(z(null,'تحليل تربة وتوريد حائل زجاجي','وزارة'),'|');assert.equal(z('خارج المملكة','سفارة','الرياض'),'|');
+ assert(R.every(r=>!r.t[12]||r.t[12].includes('خارج')||(r.zones.length&&(r.zone.city||r.regions.length>3))))});
