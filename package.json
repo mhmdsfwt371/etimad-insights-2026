@@ -1,0 +1,10 @@
+{
+  "name": "etimad-insights-2026",
+  "private": true,
+  "description": "Local verification runner for the public Etimad Insights snapshot",
+  "scripts": {
+    "test": "node tests/check.js",
+    "check": "node tests/check.js"
+  },
+  "engines": {"node": ">=20"}
+}
