@@ -49,3 +49,12 @@ ok('zones: the city decides, official place first',()=>{const z=(place,title='x'
  assert.equal(z('داخل المملكة منطقة نجران نجران'),'south|نجران');assert.equal(z('داخل المملكة منطقة تبوك تبوك'),'north|تبوك');assert.equal(z('داخل المملكة منطقة الرياض الرياض منطقة عسير ابها'),'south,central|الرياض، عسير');
  assert.equal(z(null,'كاميرات بمدينة أبها'),'south|أبها');assert.equal(z(null,'كاميرات','أمانة منطقة تبوك'),'north|تبوك');assert.equal(z(null,'تحليل تربة وتوريد حائل زجاجي','وزارة'),'|');assert.equal(z('خارج المملكة','سفارة','الرياض'),'|');
  assert(R.every(r=>!r.t[12]||r.t[12].includes('خارج')||(r.zones.length&&(r.zone.city||r.regions.length>3))))});
+ok('zones: an authority with one published region fills its own gaps, and only those',()=>{
+ const base=raw.find(r=>!r[12]).slice(),mk=(n,place,title='توريد مواد',agency='جهة اختبار - المشتريات')=>{const r=base.slice();r[0]='T'+n;r[1]=title;r[2]=agency;r[12]=place;return r};
+ const J='داخل المملكة منطقة مكة المكرمة جدة',D='داخل المملكة المنطقة الشرقية الدمام',five=[1,2,3,4,5].map(n=>mk(n,J)),last=rows=>C.prepare(rows,today).at(-1);
+ let r=last([...five,mk(9,null)]);assert.equal(r.zones.join(),'west');assert.equal(r.zone.src,'agency');assert.equal(r.zone.city,'مكة المكرمة');
+ assert.equal(last([...five.slice(1),mk(9,null)]).zones.length,0,'four places are not enough');assert.equal(last([...five,mk(6,D),mk(9,null)]).zones.length,0,'two regions fill nothing');
+ r=last([...five,mk(9,D)]);assert.equal(r.zones.join(),'east');assert.equal(r.zone.src,'place','a published place replaces the filled one');
+ r=last([...five,mk(9,null,'كاميرات بمدينة أبها')]);assert.equal(r.zones.join(),'south');assert.equal(r.zone.src,'name');assert.equal(last([...five,mk(9,'خارج المملكة')]).zones.length,0);
+ const F=R.filter(r=>r.zone.src==='agency');assert(F.length>0);assert(F.every(r=>!r.t[12]&&r.zones.length===1));
+ assert.equal(R.filter(r=>r.zones.length===1).length+R.filter(r=>r.zones.length>1).length+R.filter(r=>!r.zones.length).length,raw.length)});

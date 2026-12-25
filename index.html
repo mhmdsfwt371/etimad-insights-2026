@@ -237,16 +237,20 @@ const zoneMemo=new Map;
 function zoneInfo(place,title,agency){const key=place?'p'+place:'n'+(title||'')+'|'+(agency||'');let v=zoneMemo.get(key);if(!v||place&&!v.zones.length)zoneMemo.set(key,v=zoneFind(place,title,agency));return v}
 function zoneFind(place,title,agency){const p=norm(place||'');let hit=ZRX.filter(x=>x[2]&&p.includes(x[2])),from=p,official=hit.length>0;
  if(!official&&!p.includes('خارج المملكه'))for(const s of [title,agency]){from=norm(s||'');hit=ZRX.filter(x=>x[3].test(from));if(hit.length)break}
- const zones=ZK.filter(z=>hit.some(x=>x[1]===z)),reg=hit.filter(x=>x[0]),out={zones,regions:reg.map(x=>x[0]),city:'',abroad:!hit.length&&p.includes('خارج المملكه')};
+ const zones=ZK.filter(z=>hit.some(x=>x[1]===z)),reg=hit.filter(x=>x[0]),out={zones,regions:reg.map(x=>x[0]),city:'',src:official?'place':hit.length?'name':'',abroad:!hit.length&&p.includes('خارج المملكه')};
  if(reg.length!==1){if(reg.length>1&&reg.length<4)out.city=reg.map(x=>x[4]).join('، ');return out}
  const x=reg[0],n=s=>s.trim().split(/\s+/).length,cities=s=>x[5].filter(c=>c[1].test(s)).map(c=>c[0]);let c;
  if(official){const rest=place.trim().split(/\s+/).slice(n(p.slice(0,p.indexOf(x[2])+x[2].length))),len=rest.length;c=cities(norm(rest.join(' ')));out.city=c.length&&c.length<4&&c.reduce((a,b)=>a+n(b),0)===len?c.join('، '):len&&len<4?rest.join(' '):x[4]}
  else{c=cities(from.split(x[2]).join(' '));out.city=c.length&&c.length<4?c.join('، '):x[4]}return out}
 const zoneLabel=(z,i,all,none,abroad)=>{const a=z.zones.length?z.zones.length===ZK.length?all:z.zones.map(k=>ZN[k][i]).join('، '):z.abroad?abroad:none;return a+(z.city&&z.city!==a?' • '+z.city:'')};
+/* منافسة من غير مكان ولا مدينة في اسمها: تاخد منطقة جهتها لو كل الأماكن اللي اعتماد نشرتها لنفس الجهة (5 على الأقل) في منطقة واحدة. بتتحسب مع كل سحبة وبتتعلّم src:'agency'، والمكان المنشور دايمًا أولى */
+const FILL_MIN=5;
+function agencyZones(raw){const m=new Map;for(const t of raw){const z=zoneInfo(t[F.place],t[F.title],t[F.agency]);if(z.src!=='place')continue;const k=normMemo(t[F.agency]||'');let g=m.get(k);if(!g)m.set(k,g={n:0,zones:new Set,regions:new Set});g.n++;g.zones.add(z.zones.join());g.regions.add(z.regions.join())}
+ const out=new Map;for(const [k,g] of m){if(!k||g.n<FILL_MIN||g.zones.size!==1)continue;const z=[...g.zones][0];if(!z||z.includes(','))continue;const r=g.regions.size===1?[...g.regions][0]:'',x=ZRX.find(x=>x[0]&&x[0]===r);out.set(k,{zones:[z],regions:x?[r]:[],city:x?x[4]:'',src:'agency',abroad:false})}return out}
 function prepare(raw,todayStr){
- const today=dayNo(todayStr),day=memo(dayNo);
+ const today=dayNo(todayStr),day=memo(dayNo),fill=agencyZones(raw);
  return raw.map((t,i)=>{
-  const zone=zoneInfo(t[F.place],t[F.title],t[F.agency]),{zones,regions}=zone;
+  let zone=zoneInfo(t[F.place],t[F.title],t[F.agency]);if(!zone.zones.length&&!zone.abroad)zone=fill.get(normMemo(t[F.agency]||''))||zone;const {zones,regions}=zone;
   return {t,i,ref:t[F.ref],title:t[F.title],agency:t[F.agency],org:orgOf(t[F.agency]),zone,zones,west:zones.includes('west'),pub:t[F.published],due:t[F.due],fields:null,regions,stage:stageOf(t,today),left:day(t[F.due])-today,value:sumWins(t),nt:null,blob:null};
  });
 }
