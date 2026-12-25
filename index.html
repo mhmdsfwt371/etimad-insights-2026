@@ -130,6 +130,10 @@ input[aria-invalid=true]{border-color:var(--warn)!important;box-shadow:0 0 0 1px
 @media(max-width:820px){.herotop{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){[lang=en] .tcols small{font-size:10px;letter-spacing:-.2px}.tcols{gap:3px}}
 .f{align-items:end}
+/* البحث أولًا، والاختصارات سطر واحد على الجوال؛ وعلى الكمبيوتر هي نفسها في الشريط العلوي */
+.herotop .find{order:-1}
+@media(min-width:821px){.herotop{grid-template-columns:minmax(0,860px)}.herotop .acts{display:none}}
+@media(max-width:820px){.herotop{gap:10px}.herotop .acts{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.herotop .acts a{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:14px;background:none}}
 </style></head><body>
 <a class="skip" href="#main" id="skip"></a>
 <header class="top"><div class="in"><a class="brand" href="#overview"><i>MS</i><span data-t="brand"></span></a><nav class="nav" id="nav"></nav><div class="set"><button type="button" id="lang"></button><button type="button" id="theme"></button></div></div></header>
